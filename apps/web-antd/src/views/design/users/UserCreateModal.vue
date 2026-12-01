@@ -11,7 +11,11 @@ import {
   message,
 } from 'ant-design-vue';
 const props = defineProps<{
-  create: (data: { username: string; nickname: string; password: string }) => Promise<void>;
+  create: (data: {
+    username: string;
+    nickname: string;
+    password: string;
+  }) => Promise<void>;
 }>();
 const open = ref(false),
   saving = ref(false),

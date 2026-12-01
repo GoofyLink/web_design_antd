@@ -30,8 +30,20 @@ interface Asset {
   createdAt: string;
   fontFamily?: string;
 }
-const { allowed, rows, total, page, keyword, busy, error, load, run, search, paginate, access } =
-  useDesignList<Asset>('/assets?scope=public', 'asset:read');
+const {
+  allowed,
+  rows,
+  total,
+  page,
+  keyword,
+  busy,
+  error,
+  load,
+  run,
+  search,
+  paginate,
+  access,
+} = useDesignList<Asset>('/assets?scope=public', 'asset:read');
 const uploadOpen = ref(false),
   kind = ref('image'),
   license = ref(''),
@@ -63,7 +75,13 @@ async function upload() {
   body.append('file', file.value);
   body.append('kind', kind.value);
   body.append('license', license.value.trim());
-  if (await run(() => requestClient.post('/assets', body, {headers: {'Content-Type': 'multipart/form-data'}}))) {
+  if (
+    await run(() =>
+      requestClient.post('/assets', body, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      }),
+    )
+  ) {
     uploadOpen.value = false;
     file.value = undefined;
     license.value = '';
@@ -74,7 +92,9 @@ async function show(id: string) {
   try {
     detail.value = await requestClient.get<Asset>('/assets/' + id);
     if (detail.value.kind === 'image') {
-      const ticket = await requestClient.post<{ url: string }>('/assets/' + id + '/access-url');
+      const ticket = await requestClient.post<{ url: string }>(
+        '/assets/' + id + '/access-url',
+      );
       if (!ticket.url.startsWith('/api/v1/')) throw new Error('素材地址无效');
       const response = await fetch(ticket.url);
       if (!response.ok) throw new Error('图片加载失败');
@@ -155,9 +175,14 @@ onBeforeUnmount(() => URL.revokeObjectURL(preview.value));
         :scroll="{ x: 1100 }"
         :pagination="{ current: page, total, pageSize: 20, onChange: paginate }"
         ><template #bodyCell="{ column, record }"
-          ><Tag v-if="column.key === 'kind'">{{ record.kind === 'font' ? '字体' : '图片' }}</Tag
+          ><Tag v-if="column.key === 'kind'">{{
+            record.kind === 'font' ? '字体' : '图片'
+          }}</Tag
           ><span v-else-if="column.key === 'size'"
-            >{{ record.kind === 'image' ? `${record.width}×${record.height} · ` : ''
+            >{{
+              record.kind === 'image'
+                ? `${record.width}×${record.height} · `
+                : ''
             }}{{ (record.size / 1024).toFixed(0) }} KB</span
           ><Tag
             v-else-if="column.key === 'status'"
@@ -170,7 +195,12 @@ onBeforeUnmount(() => URL.revokeObjectURL(preview.value));
               ><Button
                 size="small"
                 :disabled="busy"
-                @click="change(record as Asset, record.status === 'active' ? 'disabled' : 'active')"
+                @click="
+                  change(
+                    record as Asset,
+                    record.status === 'active' ? 'disabled' : 'active',
+                  )
+                "
                 >{{ record.status === 'active' ? '停用' : '启用' }}</Button
               ><Button
                 size="small"
@@ -214,11 +244,17 @@ onBeforeUnmount(() => URL.revokeObjectURL(preview.value));
           :key="kind"
           :disabled="busy"
           type="file"
-          :accept="kind === 'font' ? '.ttf,.otf' : 'image/png,image/jpeg,image/webp'"
+          :accept="
+            kind === 'font' ? '.ttf,.otf' : 'image/png,image/jpeg,image/webp'
+          "
           @change="choose"
         /><small>单个文件不超过20MB。字体由后端校验格式。</small></Space
       ></Modal
-    ><Modal :open="!!detail" title="素材详情" :footer="null" @cancel="detail = undefined"
+    ><Modal
+      :open="!!detail"
+      title="素材详情"
+      :footer="null"
+      @cancel="detail = undefined"
       ><template v-if="detail"
         ><img
           v-if="preview"
@@ -235,7 +271,11 @@ onBeforeUnmount(() => URL.revokeObjectURL(preview.value));
           }}</DescriptionsItem></Descriptions
         ></template
       ></Modal
-    ><Modal :open="!!references" title="素材引用" :footer="null" @cancel="references = undefined"
+    ><Modal
+      :open="!!references"
+      title="素材引用"
+      :footer="null"
+      @cancel="references = undefined"
       ><Table
         :data-source="references"
         :columns="[

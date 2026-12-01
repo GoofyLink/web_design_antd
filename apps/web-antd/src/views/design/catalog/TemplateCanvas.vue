@@ -1,11 +1,29 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
-import { Alert, Button, Input, InputNumber, Modal, Select, Space } from 'ant-design-vue';
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  shallowRef,
+} from 'vue';
+import {
+  Alert,
+  Button,
+  Input,
+  InputNumber,
+  Modal,
+  Select,
+  Space,
+} from 'ant-design-vue';
 import { Canvas, FabricImage, FabricObject, Textbox, Rect } from 'fabric';
 import { requestClient } from '#/api/request';
 import type { TemplateContent } from './types';
 const props = defineProps<{ content: TemplateContent }>();
-const emit = defineEmits<{ close: []; apply: [document: Record<string, any>] }>();
+const emit = defineEmits<{
+  close: [];
+  apply: [document: Record<string, any>];
+}>();
 FabricObject.customProperties = [
   ...new Set([
     ...FabricObject.customProperties,
@@ -15,7 +33,10 @@ FabricObject.customProperties = [
     'editorLocked',
   ]),
 ];
-type ObjectWithAssets = FabricObject & { assetId?: string; fontAssetId?: string };
+type ObjectWithAssets = FabricObject & {
+  assetId?: string;
+  fontAssetId?: string;
+};
 const element = ref<HTMLCanvasElement>();
 const busy = shallowRef(true),
   error = shallowRef(''),
@@ -44,7 +65,9 @@ const urls: string[] = [],
   loadedFonts = new Map<string, string>();
 async function assetURL(id: string) {
   if (assetCache.has(id)) return assetCache.get(id)!;
-  const { url } = await requestClient.post<{ url: string }>('/assets/' + id + '/access-url');
+  const { url } = await requestClient.post<{ url: string }>(
+    '/assets/' + id + '/access-url',
+  );
   if (!url.startsWith('/api/v1/')) throw new Error('素材地址无效');
   const response = await fetch(url);
   if (!response.ok) throw new Error('无法读取素材');
@@ -67,7 +90,8 @@ async function font(id: string) {
 }
 async function hydrate(node: any): Promise<void> {
   if (!node || typeof node !== 'object') return;
-  if (String(node.type).toLowerCase() === 'image') node.src = await assetURL(node.assetId);
+  if (String(node.type).toLowerCase() === 'image')
+    node.src = await assetURL(node.assetId);
   if (node.fontAssetId) node.fontFamily = await font(node.fontAssetId);
   await Promise.all(
     Object.values(node)
@@ -82,7 +106,10 @@ function sync() {
     x.value = Math.round(selection.value.left);
     y.value = Math.round(selection.value.top);
     angle.value = Math.round(selection.value.angle);
-    fill.value = typeof selection.value.fill === 'string' ? selection.value.fill : '#203c65';
+    fill.value =
+      typeof selection.value.fill === 'string'
+        ? selection.value.fill
+        : '#203c65';
     if (selection.value instanceof Textbox) {
       text.value = selection.value.text;
       fontSize.value = selection.value.fontSize;
@@ -103,7 +130,8 @@ function sync() {
 function change() {
   if (!selection.value || busy.value) return;
   selection.value.set({ left: x.value, top: y.value, angle: angle.value });
-  if (!(selection.value instanceof FabricImage)) selection.value.set('fill', fill.value);
+  if (!(selection.value instanceof FabricImage))
+    selection.value.set('fill', fill.value);
   if (selection.value instanceof Textbox) {
     selection.value.set({ text: text.value, fontSize: fontSize.value });
     selection.value.initDimensions();
@@ -124,7 +152,13 @@ function add(type: 'text' | 'rect') {
           fontFamily: 'Arial',
           fill: '#203c65',
         })
-      : new Rect({ left: 30, top: 30, width: 150, height: 100, fill: '#dbeafe' });
+      : new Rect({
+          left: 30,
+          top: 30,
+          width: 150,
+          height: 100,
+          fill: '#dbeafe',
+        });
   canvas.add(obj);
   canvas.setActiveObject(obj);
   canvas.requestRenderAll();
@@ -159,18 +193,18 @@ async function loadResources(reset = false) {
   error.value = '';
   resourceId.value = '';
   try {
-    const data = await requestClient.get<{ items: typeof resources.value; total: number }>(
-      '/assets',
-      {
-        params: {
-          scope: 'public',
-          kind: kind.value,
-          keyword: keyword.value,
-          page: page.value,
-          pageSize: 20,
-        },
+    const data = await requestClient.get<{
+      items: typeof resources.value;
+      total: number;
+    }>('/assets', {
+      params: {
+        scope: 'public',
+        kind: kind.value,
+        keyword: keyword.value,
+        page: page.value,
+        pageSize: 20,
       },
-    );
+    });
     resources.value = data.items;
     total.value = data.total;
   } catch (e) {
@@ -200,7 +234,11 @@ async function insertResource() {
       if (disposed) return;
       Object.assign(image, { assetId: resourceId.value });
       image.scale(
-        Math.min(1, props.content.width / image.width, props.content.height / image.height),
+        Math.min(
+          1,
+          props.content.width / image.width,
+          props.content.height / image.height,
+        ),
       );
       canvas.add(image);
       canvas.setActiveObject(image);
@@ -227,7 +265,8 @@ function apply() {
   const document = canvas.toObject();
   function canonical(node: any) {
     if (!node || typeof node !== 'object') return;
-    if (String(node.type).toLowerCase() === 'image') node.src = 'asset:' + node.assetId;
+    if (String(node.type).toLowerCase() === 'image')
+      node.src = 'asset:' + node.assetId;
     Object.values(node)
       .filter((v) => v && typeof v === 'object')
       .forEach(canonical);
@@ -241,7 +280,11 @@ onMounted(async () => {
     const document = JSON.parse(JSON.stringify(props.content.document));
     await hydrate(document);
     if (disposed || !element.value) return;
-    const zoom = Math.min(1, 650 / props.content.width, 520 / props.content.height);
+    const zoom = Math.min(
+      1,
+      650 / props.content.width,
+      520 / props.content.height,
+    );
     canvas = new Canvas(element.value, {
       width: props.content.width * zoom,
       height: props.content.height * zoom,
@@ -251,7 +294,9 @@ onMounted(async () => {
     if (disposed) return;
     canvas.setZoom(zoom);
     background.value =
-      typeof canvas.backgroundColor === 'string' ? canvas.backgroundColor || '#ffffff' : '#ffffff';
+      typeof canvas.backgroundColor === 'string'
+        ? canvas.backgroundColor || '#ffffff'
+        : '#ffffff';
     for (const event of [
       'selection:created',
       'selection:updated',
@@ -278,7 +323,8 @@ function setBackground() {
 }
 onBeforeUnmount(() => {
   disposed = true;
-  if (canvas) void canvas.dispose().finally(() => urls.forEach(URL.revokeObjectURL));
+  if (canvas)
+    void canvas.dispose().finally(() => urls.forEach(URL.revokeObjectURL));
   else urls.forEach(URL.revokeObjectURL);
 });
 </script>
@@ -298,16 +344,24 @@ onBeforeUnmount(() => {
     @cancel="emit('close')"
   >
     <Alert v-if="error" :message="error" type="error" show-icon class="mb-4" />
-    <p class="mb-4">拖动、缩放和旋转画布元素，双击编辑文字。应用后还需保存草稿。</p>
+    <p class="mb-4">
+      拖动、缩放和旋转画布元素，双击编辑文字。应用后还需保存草稿。
+    </p>
     <Space wrap class="mb-4"
       ><Button :disabled="busy || !ready" @click="add('text')">添加文字</Button
       ><Button :disabled="busy || !ready" @click="add('rect')">添加矩形</Button
       ><Button :disabled="busy || !selection" @click="remove">删除元素</Button
-      ><Button :disabled="busy || !selection" @click="order(true)">上移一层</Button
-      ><Button :disabled="busy || !selection" @click="order(false)">下移一层</Button
+      ><Button :disabled="busy || !selection" @click="order(true)"
+        >上移一层</Button
+      ><Button :disabled="busy || !selection" @click="order(false)"
+        >下移一层</Button
       ><label
         >背景
-        <input v-model="background" type="color" :disabled="busy" @change="setBackground" /></label
+        <input
+          v-model="background"
+          type="color"
+          :disabled="busy"
+          @change="setBackground" /></label
     ></Space>
     <div class="template-workspace">
       <div class="template-stage"><canvas ref="element" /></div>
@@ -330,7 +384,11 @@ onBeforeUnmount(() => {
               :disabled="busy"
               @change="change" /></label
           ><label
-            >角度 <InputNumber v-model:value="angle" :disabled="busy" @change="change" /></label
+            >角度
+            <InputNumber
+              v-model:value="angle"
+              :disabled="busy"
+              @change="change" /></label
           ><template v-if="isText"
             ><Input
               v-model:value="text"
@@ -345,9 +403,16 @@ onBeforeUnmount(() => {
                 :max="1000"
                 :disabled="busy"
                 @change="change" /></label
-            ><Button :disabled="busy" @click="systemFont">恢复系统字体</Button></template
+            ><Button :disabled="busy" @click="systemFont"
+              >恢复系统字体</Button
+            ></template
           ><label v-if="!(selection instanceof FabricImage)"
-            >填充 <input v-model="fill" type="color" :disabled="busy" @change="change" /></label
+            >填充
+            <input
+              v-model="fill"
+              type="color"
+              :disabled="busy"
+              @change="change" /></label
         ></Space>
         <h3>公共素材与字体</h3>
         <Space direction="vertical" style="width: 100%"
@@ -367,7 +432,8 @@ onBeforeUnmount(() => {
             placeholder="素材名称"
             :disabled="resourceBusy"
             @press-enter="loadResources(true)"
-          /><Button :disabled="resourceBusy" @click="loadResources(true)">搜索素材</Button
+          /><Button :disabled="resourceBusy" @click="loadResources(true)"
+            >搜索素材</Button
           ><Select
             v-model:value="resourceId"
             aria-label="选择模板素材"
@@ -393,7 +459,9 @@ onBeforeUnmount(() => {
               >下一页</Button
             ></Space
           ><Button
-            :disabled="busy || !ready || !resourceId || (kind === 'font' && !isText)"
+            :disabled="
+              busy || !ready || !resourceId || (kind === 'font' && !isText)
+            "
             @click="insertResource"
             >{{ kind === 'font' ? '应用字体' : '插入图片' }}</Button
           ></Space

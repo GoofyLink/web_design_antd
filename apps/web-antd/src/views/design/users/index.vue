@@ -40,13 +40,19 @@ const manageMode = shallowRef<'edit' | 'password'>('edit');
 const manageOpen = shallowRef(false);
 async function manage(user: DesignUser, mode: 'edit' | 'password') {
   if (reading.value) return;
-  reading.value = true; error.value = '';
+  reading.value = true;
+  error.value = '';
   try {
-    selectedUser.value = await requestClient.get<DesignUser>('/users/' + user.id);
+    selectedUser.value = await requestClient.get<DesignUser>(
+      '/users/' + user.id,
+    );
     manageMode.value = mode;
     manageOpen.value = true;
-  } catch (e) { error.value = (e as Error).message; }
-  finally { reading.value = false; }
+  } catch (e) {
+    error.value = (e as Error).message;
+  } finally {
+    reading.value = false;
+  }
 }
 function search() {
   page.value = 1;
@@ -63,7 +69,10 @@ function pageChange(value: number) {
 }
 function toggle(item: DesignUser) {
   Modal.confirm({
-    title: item.status === 'active' ? `停用 ${item.username}？` : `启用 ${item.username}？`,
+    title:
+      item.status === 'active'
+        ? `停用 ${item.username}？`
+        : `启用 ${item.username}？`,
     content:
       item.status === 'active'
         ? '停用后该用户立即退出登录，已有作品与素材保留。'
@@ -76,7 +85,10 @@ function toggle(item: DesignUser) {
 }
 </script>
 <template>
-  <Page title="前台用户" description="管理公司内部设计账号，员工使用这些账号登录设计工作台。">
+  <Page
+    title="前台用户"
+    description="管理公司内部设计账号，员工使用这些账号登录设计工作台。"
+  >
     <div class="users-content">
       <Card :bordered="false"
         ><UserFilters
@@ -127,7 +139,12 @@ function toggle(item: DesignUser) {
       :reset-password="resetPassword"
       @close="manageOpen = false"
     />
-    <UserDetailModal v-if="detailId" :key="detailId" :id="detailId" @close="detailId = ''" />
+    <UserDetailModal
+      v-if="detailId"
+      :key="detailId"
+      :id="detailId"
+      @close="detailId = ''"
+    />
     <UserQuotaModal
       v-if="quotaUser"
       :key="quotaUser.id"

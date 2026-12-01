@@ -36,7 +36,9 @@ async function load() {
   loading.value = true;
   error.value = '';
   try {
-    quota.value = await requestClient.get<Quota>('/users/' + props.user.id + '/task-quota');
+    quota.value = await requestClient.get<Quota>(
+      '/users/' + props.user.id + '/task-quota',
+    );
     limit.value = quota.value.limitUnits;
   } catch (e) {
     error.value = (e as Error).message;
@@ -59,7 +61,9 @@ async function save() {
   }
   saving.value = true;
   try {
-    await requestClient.put('/users/' + props.user.id + '/task-quota', { limitUnits: limit.value });
+    await requestClient.put('/users/' + props.user.id + '/task-quota', {
+      limitUnits: limit.value,
+    });
     await load();
     if (!error.value) notice.value = '内部任务额度已更新';
   } catch (e) {
@@ -86,16 +90,24 @@ onMounted(load);
       class="mb-4"
     />
     <Alert v-if="error" :message="error" type="error" show-icon class="mb-4" />
-    <Alert v-if="notice" :message="notice" type="success" show-icon class="mb-4" />
+    <Alert
+      v-if="notice"
+      :message="notice"
+      type="success"
+      show-icon
+      class="mb-4"
+    />
     <Descriptions v-if="quota" bordered :column="2" class="mb-4">
-      <DescriptionsItem label="总额度">{{ quota.limitUnits }}</DescriptionsItem><DescriptionsItem
-        label="可用"
-        >{{ quota.availableUnits }}</DescriptionsItem
-      >
-      <DescriptionsItem label="已消耗">{{ quota.consumedUnits }}</DescriptionsItem><DescriptionsItem
-        label="预留中"
-        >{{ quota.reservedUnits }}</DescriptionsItem
-      >
+      <DescriptionsItem label="总额度">{{ quota.limitUnits }}</DescriptionsItem
+      ><DescriptionsItem label="可用">{{
+        quota.availableUnits
+      }}</DescriptionsItem>
+      <DescriptionsItem label="已消耗">{{
+        quota.consumedUnits
+      }}</DescriptionsItem
+      ><DescriptionsItem label="预留中">{{
+        quota.reservedUnits
+      }}</DescriptionsItem>
     </Descriptions>
     <Form v-if="quota && canWrite" layout="vertical">
       <FormItem label="累计任务总额度"
@@ -108,8 +120,12 @@ onMounted(load);
           :disabled="loading || saving"
           style="width: 100%"
       /></FormItem>
-      <Button type="primary" :loading="saving" :disabled="loading" @click="save">保存额度</Button>
+      <Button type="primary" :loading="saving" :disabled="loading" @click="save"
+        >保存额度</Button
+      >
     </Form>
-    <Button class="mt-4" :loading="loading" :disabled="saving" @click="load">刷新额度</Button>
+    <Button class="mt-4" :loading="loading" :disabled="saving" @click="load"
+      >刷新额度</Button
+    >
   </Modal>
 </template>

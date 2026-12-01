@@ -19,9 +19,15 @@ export interface ProviderForm {
   clearKey: boolean;
   status: 'active' | 'disabled';
 }
+/**
+ * 管理图片模型或导出渲染服务配置，不直接调用厂商服务。
+ * 列表只返回 hasKey，密钥不会回显；修改密钥与主动清除使用独立表单字段。
+ */
 export function useProviders(kind: 'image' | 'renderer' = 'image') {
   const access = useAccessStore();
-  const canWrite = computed(() => access.accessCodes.includes('provider:write'));
+  const canWrite = computed(() =>
+    access.accessCodes.includes('provider:write'),
+  );
   const rows = ref<ImageProvider[]>([]),
     loading = shallowRef(false),
     saving = shallowRef(false),
@@ -33,9 +39,9 @@ export function useProviders(kind: 'image' | 'renderer' = 'image') {
     loading.value = true;
     error.value = '';
     try {
-      rows.value = (await requestClient.get<ImageProvider[]>('/providers')).filter(
-        (p) => p.kind === kind,
-      );
+      rows.value = (
+        await requestClient.get<ImageProvider[]>('/providers')
+      ).filter((p) => p.kind === kind);
     } catch (e) {
       error.value = (e as Error).message;
     } finally {
@@ -60,7 +66,8 @@ export function useProviders(kind: 'image' | 'renderer' = 'image') {
         kind,
         version: editing.value?.version || 0,
       };
-      if (editing.value) await requestClient.put('/providers/' + editing.value.id, body);
+      if (editing.value)
+        await requestClient.put('/providers/' + editing.value.id, body);
       else await requestClient.post('/providers', body);
       open.value = false;
       editing.value = undefined;
@@ -72,5 +79,16 @@ export function useProviders(kind: 'image' | 'renderer' = 'image') {
     }
   }
   onMounted(load);
-  return { canWrite, rows, loading, saving, error, open, editing, load, edit, save };
+  return {
+    canWrite,
+    rows,
+    loading,
+    saving,
+    error,
+    open,
+    editing,
+    load,
+    edit,
+    save,
+  };
 }

@@ -26,10 +26,15 @@ export interface Topic {
   templates?: { id: string; title: string; cover: string }[];
 }
 const props = defineProps<{ topic?: Topic; busy: boolean; error: string }>();
-const emit = defineEmits<{ save: [data: Record<string, unknown>]; close: [] }>();
+const emit = defineEmits<{
+  save: [data: Record<string, unknown>];
+  close: [];
+}>();
 function localTime(value: string) {
   const date = new Date(value);
-  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 16);
 }
 const form = ref({
   title: props.topic?.title || '',
@@ -37,10 +42,16 @@ const form = ref({
   status: props.topic?.status || 'draft',
   slot: props.topic?.slot || 'home',
   sort: props.topic?.sort || 0,
-  startsAt: localTime(props.topic?.startsAt || new Date(Date.now() - 60000).toISOString()),
-  endsAt: localTime(props.topic?.endsAt || new Date(Date.now() + 30 * 86400000).toISOString()),
+  startsAt: localTime(
+    props.topic?.startsAt || new Date(Date.now() - 60000).toISOString(),
+  ),
+  endsAt: localTime(
+    props.topic?.endsAt || new Date(Date.now() + 30 * 86400000).toISOString(),
+  ),
 });
-const selected = ref(props.topic?.templates?.map((t) => ({ id: t.id, title: t.title })) || []),
+const selected = ref(
+    props.topic?.templates?.map((t) => ({ id: t.id, title: t.title })) || [],
+  ),
   options = ref<{ id: string; title: string }[]>([]),
   keyword = ref(''),
   page = ref(1),
@@ -53,10 +64,19 @@ async function search(reset = false) {
   loading.value = true;
   try {
     const data = await requestClient.get<{
-      items: { id: string; draft: { title: string }; published?: { title: string } }[];
+      items: {
+        id: string;
+        draft: { title: string };
+        published?: { title: string };
+      }[];
       total: number;
     }>('/templates', {
-      params: { page: page.value, pageSize: 20, keyword: keyword.value, status: 'published' },
+      params: {
+        page: page.value,
+        pageSize: 20,
+        keyword: keyword.value,
+        status: 'published',
+      },
     });
     options.value = data.items.map((t) => ({
       id: t.id,
@@ -71,7 +91,11 @@ async function search(reset = false) {
 }
 function add() {
   const item = options.value.find((t) => t.id === pick.value);
-  if (item && !selected.value.some((t) => t.id === item.id) && selected.value.length < 100)
+  if (
+    item &&
+    !selected.value.some((t) => t.id === item.id) &&
+    selected.value.length < 100
+  )
     selected.value.push(item);
   pick.value = undefined;
 }
@@ -89,7 +113,11 @@ function save() {
   }
   const start = new Date(form.value.startsAt),
     end = new Date(form.value.endsAt);
-  if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime()) || end <= start) {
+  if (
+    !Number.isFinite(start.getTime()) ||
+    !Number.isFinite(end.getTime()) ||
+    end <= start
+  ) {
     localError.value = '请输入有效起止时间，结束需晚于开始';
     return;
   }
@@ -115,13 +143,20 @@ onMounted(() => search());
     :cancel-button-props="{ disabled: busy }"
     @ok="save"
     @cancel="emit('close')"
-    ><Alert v-if="error || localError" :message="error || localError" type="error" show-icon /><Form
-      layout="vertical"
-      :disabled="busy"
+    ><Alert
+      v-if="error || localError"
+      :message="error || localError"
+      type="error"
+      show-icon /><Form layout="vertical" :disabled="busy"
       ><FormItem label="专题标题"
-        ><Input v-model:value="form.title" aria-label="专题标题" :maxlength="100" /></FormItem
+        ><Input
+          v-model:value="form.title"
+          aria-label="专题标题"
+          :maxlength="100" /></FormItem
       ><FormItem label="简介"
-        ><Input.TextArea v-model:value="form.description" :maxlength="2000" /></FormItem
+        ><Input.TextArea
+          v-model:value="form.description"
+          :maxlength="2000" /></FormItem
       ><Space wrap
         ><FormItem label="状态"
           ><Select
@@ -150,13 +185,21 @@ onMounted(() => search());
             :precision="0" /></FormItem></Space
       ><Space wrap
         ><FormItem label="开始时间（本地时间）"
-          ><input v-model="form.startsAt" type="datetime-local" :disabled="busy" /></FormItem
+          ><input
+            v-model="form.startsAt"
+            type="datetime-local"
+            :disabled="busy" /></FormItem
         ><FormItem label="结束时间（本地时间）"
-          ><input v-model="form.endsAt" type="datetime-local" :disabled="busy" /></FormItem></Space
+          ><input
+            v-model="form.endsAt"
+            type="datetime-local"
+            :disabled="busy" /></FormItem></Space
       ><FormItem label="选择已发布模板"
-        ><InputSearch v-model:value="keyword" placeholder="搜索模板" @search="search(true)" /><Space
-          style="margin-top: 10px"
-          wrap
+        ><InputSearch
+          v-model:value="keyword"
+          placeholder="搜索模板"
+          @search="search(true)"
+        /><Space style="margin-top: 10px" wrap
           ><Select
             v-model:value="pick"
             :loading="loading"
@@ -185,10 +228,15 @@ onMounted(() => search());
         <div v-for="(item, index) in selected" :key="item.id">
           <span>{{ index + 1 }}. {{ item.title }}</span
           ><Space
-            ><Button :disabled="busy || index === 0" @click="move(index, -1)">上移</Button
-            ><Button :disabled="busy || index === selected.length - 1" @click="move(index, 1)"
+            ><Button :disabled="busy || index === 0" @click="move(index, -1)"
+              >上移</Button
+            ><Button
+              :disabled="busy || index === selected.length - 1"
+              @click="move(index, 1)"
               >下移</Button
-            ><Button :disabled="busy" danger @click="selected.splice(index, 1)">移除</Button></Space
+            ><Button :disabled="busy" danger @click="selected.splice(index, 1)"
+              >移除</Button
+            ></Space
           >
         </div>
       </div>

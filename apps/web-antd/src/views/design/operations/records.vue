@@ -4,9 +4,21 @@ import { Page } from '@vben/common-ui';
 import { Alert, Button, Card, Select, Space, Table, Tag } from 'ant-design-vue';
 import { useDesignList } from '../useDesignList';
 const { audit } = defineProps<{ audit: boolean }>();
-const { allowed, rows, total, page, status, busy, error, load, search, paginate } = useDesignList<
-  Record<string, unknown>
->(audit ? '/audit-logs' : '/export-events', audit ? 'audit:read' : 'operation:read');
+const {
+  allowed,
+  rows,
+  total,
+  page,
+  status,
+  busy,
+  error,
+  load,
+  search,
+  paginate,
+} = useDesignList<Record<string, unknown>>(
+  audit ? '/audit-logs' : '/export-events',
+  audit ? 'audit:read' : 'operation:read',
+);
 const columns = computed(() =>
   audit
     ? [
@@ -50,12 +62,11 @@ const columns = computed(() =>
             @change="search"
           /><Button :loading="busy" @click="load">刷新</Button></Space
         ></template
-      ><Alert v-if="!allowed" message="当前账号无查看权限" type="warning" /><Alert
-        v-if="error"
-        :message="error"
-        type="error"
-        show-icon
-      /><Table
+      ><Alert
+        v-if="!allowed"
+        message="当前账号无查看权限"
+        type="warning"
+      /><Alert v-if="error" :message="error" type="error" show-icon /><Table
         v-if="allowed"
         :columns="columns"
         :data-source="rows"

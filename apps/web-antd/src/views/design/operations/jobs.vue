@@ -29,8 +29,20 @@ interface Job {
   createdAt: string;
   updatedAt: string;
 }
-const { allowed, rows, total, page, status, busy, error, load, run, search, paginate, access } =
-  useDesignList<Job>('/jobs', 'job:read');
+const {
+  allowed,
+  rows,
+  total,
+  page,
+  status,
+  busy,
+  error,
+  load,
+  run,
+  search,
+  paginate,
+  access,
+} = useDesignList<Job>('/jobs', 'job:read');
 const detail = ref<Job>();
 interface Attempt {
   attempt: number;
@@ -85,7 +97,10 @@ async function inspect(id: string) {
 function act(id: string, action: 'cancel' | 'retry') {
   const job = rows.value.find((item) => item.id === id);
   if (!job) return;
-  if (!access.accessCodes.includes('job:write') || (action === 'retry' && job.kind === 'ai-image'))
+  if (
+    !access.accessCodes.includes('job:write') ||
+    (action === 'retry' && job.kind === 'ai-image')
+  )
     return;
   Modal.confirm({
     title: action === 'cancel' ? '取消此任务？' : '重新执行批量导出？',
@@ -94,7 +109,9 @@ function act(id: string, action: 'cancel' | 'retry') {
         ? '重试会重新预留用户额度，并使用已配置的渲染服务。'
         : '任务将停止，未消耗的预留额度会释放。',
     async onOk() {
-      const ok = await run(() => requestClient.post('/jobs/' + job.id + '/' + action));
+      const ok = await run(() =>
+        requestClient.post('/jobs/' + job.id + '/' + action),
+      );
       if (!ok) throw new Error(error.value || '操作失败');
     },
   });
@@ -113,7 +130,10 @@ function act(id: string, action: 'cancel' | 'retry') {
             style="width: 150px"
             :options="[
               { label: '全部状态', value: '' },
-              ...Object.entries(labels).map(([value, label]) => ({ value, label })),
+              ...Object.entries(labels).map(([value, label]) => ({
+                value,
+                label,
+              })),
             ]"
             @change="search"
           /><Button :loading="busy" @click="load">刷新</Button></Space
@@ -141,7 +161,12 @@ function act(id: string, action: 'cancel' | 'retry') {
             >{{ record.completedItems }} / {{ record.totalItems }}</template
           >
           <Space v-else-if="column.key === 'actions'">
-            <Button size="small" :disabled="inspecting" @click="inspect(record.id)">详情</Button>
+            <Button
+              size="small"
+              :disabled="inspecting"
+              @click="inspect(record.id)"
+              >详情</Button
+            >
             <Button
               v-if="
                 access.accessCodes.includes('job:write') &&
@@ -176,20 +201,23 @@ function act(id: string, action: 'cancel' | 'retry') {
       @cancel="detail = undefined"
     >
       <Descriptions v-if="detail" bordered :column="2">
-        <DescriptionsItem label="任务ID">{{ detail.id }}</DescriptionsItem><DescriptionsItem
-          label="服务商ID"
-          >{{ detail.providerId }}</DescriptionsItem
-        >
+        <DescriptionsItem label="任务ID">{{ detail.id }}</DescriptionsItem
+        ><DescriptionsItem label="服务商ID">{{
+          detail.providerId
+        }}</DescriptionsItem>
         <DescriptionsItem label="状态">{{
           labels[detail.status] || detail.status
-        }}</DescriptionsItem><DescriptionsItem label="执行次数">{{
+        }}</DescriptionsItem
+        ><DescriptionsItem label="执行次数">{{
           detail.attempts
         }}</DescriptionsItem>
-        <DescriptionsItem label="任务单位">{{ detail.units }}</DescriptionsItem><DescriptionsItem
-          label="更新时间"
-          >{{ detail.updatedAt }}</DescriptionsItem
-        >
-        <DescriptionsItem label="错误码">{{ detail.errorCode || '无' }}</DescriptionsItem>
+        <DescriptionsItem label="任务单位">{{ detail.units }}</DescriptionsItem
+        ><DescriptionsItem label="更新时间">{{
+          detail.updatedAt
+        }}</DescriptionsItem>
+        <DescriptionsItem label="错误码">{{
+          detail.errorCode || '无'
+        }}</DescriptionsItem>
       </Descriptions>
       <p class="my-4">执行记录（不包含用户私有图片和提示词）</p>
       <Table

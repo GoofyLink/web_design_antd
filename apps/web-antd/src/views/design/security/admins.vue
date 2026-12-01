@@ -27,8 +27,20 @@ interface Admin {
   status: string;
   roleIds?: string[];
 }
-const { allowed, rows, total, page, keyword, busy, error, load, run, search, paginate, access } =
-  useDesignList<Admin>('/admins', 'admin:read');
+const {
+  allowed,
+  rows,
+  total,
+  page,
+  keyword,
+  busy,
+  error,
+  load,
+  run,
+  search,
+  paginate,
+  access,
+} = useDesignList<Admin>('/admins', 'admin:read');
 const roles = ref<{ id: string; name: string }[]>([]),
   open = ref(false),
   editing = ref<Admin>(),
@@ -51,7 +63,9 @@ onMounted(async () => {
 async function edit(id?: string) {
   error.value = '';
   try {
-    editing.value = id ? await requestClient.get<Admin>('/admins/' + id) : undefined;
+    editing.value = id
+      ? await requestClient.get<Admin>('/admins/' + id)
+      : undefined;
     form.value = {
       username: editing.value?.username || '',
       password: '',
@@ -76,14 +90,20 @@ async function save() {
   }
   if (!editing.value) {
     const length = new TextEncoder().encode(form.value.password).length;
-    if (!/^[a-zA-Z0-9_]{3,32}$/.test(form.value.username) || length < 8 || length > 72) {
+    if (
+      !/^[a-zA-Z0-9_]{3,32}$/.test(form.value.username) ||
+      length < 8 ||
+      length > 72
+    ) {
       error.value = '账号须为3–32位字母数字下划线，密码为8–72 UTF-8字节';
       return;
     }
   }
   const ok = await run(() =>
     editing.value
-      ? requestClient.put('/admins/' + editing.value.id + '/roles', { roleIds: form.value.roleIds })
+      ? requestClient.put('/admins/' + editing.value.id + '/roles', {
+          roleIds: form.value.roleIds,
+        })
       : requestClient.post('/admins', form.value),
   );
   if (ok) {
@@ -93,8 +113,13 @@ async function save() {
 }
 function status(row: Admin) {
   Modal.confirm({
-    title: (row.status === 'active' ? '停用' : '启用') + '管理员“' + row.username + '”？',
-    content: '停用会撤销该管理员的会话；角色变更会立即影响接口权限。最后一个有效超级管理员受到保护。',
+    title:
+      (row.status === 'active' ? '停用' : '启用') +
+      '管理员“' +
+      row.username +
+      '”？',
+    content:
+      '停用会撤销该管理员的会话；角色变更会立即影响接口权限。最后一个有效超级管理员受到保护。',
     onOk: () =>
       run(() =>
         requestClient.request('/admins/' + row.id + '/status', {
@@ -111,11 +136,18 @@ function status(row: Admin) {
       ><template #extra
         ><Space
           ><Button :loading="busy" @click="load">刷新</Button
-          ><Button v-if="access.accessCodes.includes('admin:write')" type="primary" @click="edit()"
+          ><Button
+            v-if="access.accessCodes.includes('admin:write')"
+            type="primary"
+            @click="edit()"
             >新增管理员</Button
           ></Space
         ></template
-      ><Alert v-if="!allowed" message="没有管理员查看权限" type="warning" /><Alert
+      ><Alert
+        v-if="!allowed"
+        message="没有管理员查看权限"
+        type="warning"
+      /><Alert
         v-if="error"
         :message="error"
         type="error"
@@ -140,7 +172,8 @@ function status(row: Admin) {
           ><Space v-if="column.key === 'actions'"
             ><Button @click="show(record.id)">详情</Button
             ><template v-if="access.accessCodes.includes('admin:write')"
-              ><Button :disabled="busy" @click="edit(record.id)">分配角色</Button
+              ><Button :disabled="busy" @click="edit(record.id)"
+                >分配角色</Button
               ><Button :disabled="busy" @click="status(record as Admin)">{{
                 record.status === 'active' ? '停用' : '启用'
               }}</Button></template
@@ -157,7 +190,9 @@ function status(row: Admin) {
       :cancel-button-props="{ disabled: busy }"
       @ok="save"
       @cancel="form.password = ''"
-      ><Alert v-if="error" :message="error" type="error" /><Form layout="vertical" :disabled="busy"
+      ><Alert v-if="error" :message="error" type="error" /><Form
+        layout="vertical"
+        :disabled="busy"
         ><FormItem label="管理员账号"
           ><Input
             v-model:value="form.username"
@@ -181,15 +216,22 @@ function status(row: Admin) {
           v-if="!roles.length"
           message="没有可选角色，请检查角色读取权限。"
           type="warning" /></Form></Modal
-    ><Modal :open="!!detail" title="管理员详情" :footer="null" @cancel="detail = undefined"
+    ><Modal
+      :open="!!detail"
+      title="管理员详情"
+      :footer="null"
+      @cancel="detail = undefined"
       ><Descriptions v-if="detail" :column="1" bordered
         ><DescriptionsItem label="账号">{{ detail.username }}</DescriptionsItem
         ><DescriptionsItem label="姓名">{{ detail.nickname }}</DescriptionsItem
         ><DescriptionsItem label="角色">{{
-          detail.roleIds?.map((id) => roles.find((r) => r.id === id)?.name || id).join('、') ||
-          '无角色'
+          detail.roleIds
+            ?.map((id) => roles.find((r) => r.id === id)?.name || id)
+            .join('、') || '无角色'
         }}</DescriptionsItem
-        ><DescriptionsItem label="状态">{{ detail.status }}</DescriptionsItem></Descriptions
+        ><DescriptionsItem label="状态">{{
+          detail.status
+        }}</DescriptionsItem></Descriptions
       ></Modal
     ></Page
   >

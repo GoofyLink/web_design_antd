@@ -169,16 +169,22 @@ function submit() {
     ok-text="保存草稿"
     @ok="submit"
     @cancel="emit('close')"
-    ><Alert v-if="error || localError" :message="error || localError" type="error" show-icon /><Form
-      layout="vertical"
-      :disabled="saving || uploading"
+    ><Alert
+      v-if="error || localError"
+      :message="error || localError"
+      type="error"
+      show-icon
+    /><Form layout="vertical" :disabled="saving || uploading"
       ><FormItem label="标题" required
         ><Input v-model:value="content.title" :maxlength="100" /></FormItem
       ><FormItem label="分类" required
         ><Select
           v-model:value="content.categoryId"
-          :options="categories.map((c) => ({ label: c.name, value: c.id }))" /></FormItem
-      ><FormItem label="标签（逗号分隔）"><Input v-model:value="tags" /></FormItem
+          :options="
+            categories.map((c) => ({ label: c.name, value: c.id }))
+          " /></FormItem
+      ><FormItem label="标签（逗号分隔）"
+        ><Input v-model:value="tags" /></FormItem
       ><Space
         ><FormItem label="宽 / px"
           ><InputNumber
@@ -202,7 +208,12 @@ function submit() {
           v-if="content.cover"
           :src="content.cover"
           alt="模板封面"
-          style="max-height: 160px; max-width: 100%; object-fit: contain; margin-bottom: 12px"
+          style="
+            max-height: 160px;
+            max-width: 100%;
+            object-fit: contain;
+            margin-bottom: 12px;
+          "
         /><input
           :disabled="saving || uploading"
           type="file"
@@ -222,7 +233,8 @@ function submit() {
         :message="`当前文档包含 ${content.document.objects?.length || 0} 个图层。修改标题、分类与封面不会重置文档。`"
         type="info"
       /><FormItem label="快速创建文字模板"
-        ><Input v-model:value="text" :maxlength="300" /><Space style="margin-top: 12px"
+        ><Input v-model:value="text" :maxlength="300" /><Space
+          style="margin-top: 12px"
           ><label>背景 <input v-model="color" type="color" /></label
           ><label>文字 <input v-model="textColor" type="color" /></label
           ><Button @click="simple">重建文字模板</Button></Space

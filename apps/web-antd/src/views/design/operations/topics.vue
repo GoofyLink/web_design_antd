@@ -19,7 +19,11 @@ const columns = [
   { title: '结束', dataIndex: 'endsAt', width: 220 },
   { title: '操作', key: 'actions', width: 240 },
 ];
-const labels: Record<string, string> = { draft: '草稿', published: '已上线', offline: '已下线' };
+const labels: Record<string, string> = {
+  draft: '草稿',
+  published: '已上线',
+  offline: '已下线',
+};
 async function edit(id?: string) {
   error.value = '';
   try {
@@ -51,12 +55,18 @@ function remove(row: Topic) {
     title: '删除专题“' + row.title + '”？',
     content: '已上线专题须先编辑为下线状态后才能删除。',
     onOk: () =>
-      run(() => requestClient.delete('/topics/' + row.id, { data: { version: row.version } })),
+      run(() =>
+        requestClient.delete('/topics/' + row.id, {
+          data: { version: row.version },
+        }),
+      ),
   });
 }
 </script>
 <template>
-  <Page title="专题运营" description="配置首页与精选专题，支持排期、模板排序及上下线。"
+  <Page
+    title="专题运营"
+    description="配置首页与精选专题，支持排期、模板排序及上下线。"
     ><Card
       ><template #extra
         ><Space
@@ -104,10 +114,18 @@ function remove(row: Topic) {
       :error="error"
       @save="save"
       @close="open = false"
-    /><Modal :open="!!detail" :title="detail?.title" :footer="null" @cancel="detail = undefined"
+    /><Modal
+      :open="!!detail"
+      :title="detail?.title"
+      :footer="null"
+      @cancel="detail = undefined"
       ><p>{{ detail?.description }}</p>
       <ol>
-        <li v-for="item in detail?.templates" :key="item.id" style="padding: 10px">
+        <li
+          v-for="item in detail?.templates"
+          :key="item.id"
+          style="padding: 10px"
+        >
           {{ item.title }}
         </li>
       </ol></Modal

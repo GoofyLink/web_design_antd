@@ -29,12 +29,17 @@ async function hydrate(node: any): Promise<void> {
   }
   if (node.fontAssetId) {
     if (!/^\d+$/.test(node.fontAssetId)) throw new Error('字体编号无效');
-    const { url } = await requestClient.post<{ url: string }>('/assets/' + node.fontAssetId + '/access-url');
+    const { url } = await requestClient.post<{ url: string }>(
+      '/assets/' + node.fontAssetId + '/access-url',
+    );
     if (!url.startsWith('/api/v1/')) throw new Error('字体访问地址无效');
     const response = await fetch(url);
     if (!response.ok) throw new Error('无法加载模板字体');
     const family = 'asset-font-' + node.fontAssetId;
-    const font = await new FontFace(family, await response.arrayBuffer()).load();
+    const font = await new FontFace(
+      family,
+      await response.arrayBuffer(),
+    ).load();
     if (disposed) return;
     document.fonts.add(font);
     node.fontFamily = family;
@@ -51,7 +56,11 @@ onMounted(async () => {
     const document = JSON.parse(JSON.stringify(props.content.document));
     await hydrate(document);
     if (disposed || !element.value) return;
-    const scale = Math.min(1, 700 / props.content.width, 540 / props.content.height);
+    const scale = Math.min(
+      1,
+      700 / props.content.width,
+      540 / props.content.height,
+    );
     canvas = new StaticCanvas(element.value, {
       width: props.content.width * scale,
       height: props.content.height * scale,
@@ -68,17 +77,24 @@ onMounted(async () => {
 });
 onBeforeUnmount(() => {
   disposed = true;
-  if (canvas) void canvas.dispose().finally(() => urls.forEach(URL.revokeObjectURL));
+  if (canvas)
+    void canvas.dispose().finally(() => urls.forEach(URL.revokeObjectURL));
   else urls.forEach(URL.revokeObjectURL);
 });
 </script>
 <template>
-  <Modal :open="true" :title="content.title" :width="800" :footer="null" @cancel="$emit('close')"
+  <Modal
+    :open="true"
+    :title="content.title"
+    :width="800"
+    :footer="null"
+    @cancel="$emit('close')"
     ><p>
       {{ content.width }} × {{ content.height }} px ·
       {{ content.document?.objects?.length || 0 }} 个图层
     </p>
-    <Alert v-if="error" :message="error" type="error" show-icon /><Spin :spinning="busy"
+    <Alert v-if="error" :message="error" type="error" show-icon /><Spin
+      :spinning="busy"
       ><div
         style="
           display: flex;

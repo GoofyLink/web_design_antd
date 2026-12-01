@@ -1,11 +1,22 @@
 <script setup lang="ts">
 import { reactive, shallowRef } from 'vue';
-import { Alert, Form, FormItem, Input, InputPassword, Modal, message } from 'ant-design-vue';
+import {
+  Alert,
+  Form,
+  FormItem,
+  Input,
+  InputPassword,
+  Modal,
+  message,
+} from 'ant-design-vue';
 import type { DesignUser } from './useDesignUsers';
 const props = defineProps<{
   user: DesignUser;
   mode: 'edit' | 'password';
-  updateUser: (id: string, data: { username: string; nickname: string }) => Promise<void>;
+  updateUser: (
+    id: string,
+    data: { username: string; nickname: string },
+  ) => Promise<void>;
   resetPassword: (id: string, password: string) => Promise<void>;
 }>();
 const emit = defineEmits<{ close: [] }>();
@@ -50,7 +61,9 @@ async function submit() {
     else await props.resetPassword(props.user.id, form.password);
     form.password = '';
     form.confirm = '';
-    message.success(props.mode === 'edit' ? '用户资料已更新' : '密码已重置，该用户需重新登录');
+    message.success(
+      props.mode === 'edit' ? '用户资料已更新' : '密码已重置，该用户需重新登录',
+    );
     emit('close');
   } catch (e) {
     error.value = (e as Error).message || '保存失败，请重试';
@@ -82,7 +95,10 @@ async function submit() {
             autocomplete="off"
         /></FormItem>
         <FormItem label="姓名"
-          ><Input v-model:value="form.nickname" :maxlength="64" :disabled="saving"
+          ><Input
+            v-model:value="form.nickname"
+            :maxlength="64"
+            :disabled="saving"
         /></FormItem>
         <Alert
           type="info"
@@ -91,7 +107,9 @@ async function submit() {
         />
       </template>
       <template v-else>
-        <FormItem label="登录账号"><Input :value="user.username" disabled /></FormItem>
+        <FormItem label="登录账号"
+          ><Input :value="user.username" disabled
+        /></FormItem>
         <FormItem label="新密码" required
           ><InputPassword
             v-model:value="form.password"
@@ -113,7 +131,13 @@ async function submit() {
           message="保存后旧密码立即失效，并退出该用户所有已登录设备。"
         />
       </template>
-      <Alert v-if="error" :message="error" type="error" show-icon class="form-error" />
+      <Alert
+        v-if="error"
+        :message="error"
+        type="error"
+        show-icon
+        class="form-error"
+      />
     </Form>
   </Modal>
 </template>

@@ -2,7 +2,17 @@
 import { computed, onMounted, ref } from 'vue';
 import { Page } from '@vben/common-ui';
 import { useAccessStore } from '@vben/stores';
-import { Alert, Button, Card, Col, Row, Select, Space, Statistic, Table } from 'ant-design-vue';
+import {
+  Alert,
+  Button,
+  Card,
+  Col,
+  Row,
+  Select,
+  Space,
+  Statistic,
+  Table,
+} from 'ant-design-vue';
 import { requestClient } from '#/api/request';
 interface Stats {
   users: number;
@@ -46,7 +56,9 @@ async function load() {
 onMounted(load);
 </script>
 <template>
-  <Page title="设计运营概览" description="用户、作品和模板为当前全量；导出指标按所选时间区间统计。"
+  <Page
+    title="设计运营概览"
+    description="用户、作品和模板为当前全量；导出指标按所选时间区间统计。"
     ><Card
       ><template #extra
         ><Space
@@ -62,14 +74,25 @@ onMounted(load);
             @change="load"
           /><Button :loading="busy" @click="load">刷新</Button></Space
         ></template
-      ><Alert v-if="!allowed" message="当前账号无统计查看权限" type="warning" /><Alert
+      ><Alert
+        v-if="!allowed"
+        message="当前账号无统计查看权限"
+        type="warning" /><Alert
         v-if="error"
         :message="error"
         type="error"
         show-icon /><template v-if="stats"
         ><Row :gutter="[16, 16]"
-          ><Col v-for="metric in metrics" :key="metric.key" :xs="24" :sm="12" :lg="8"
-            ><Card><Statistic :title="metric.label" :value="stats[metric.key]" /></Card></Col
+          ><Col
+            v-for="metric in metrics"
+            :key="metric.key"
+            :xs="24"
+            :sm="12"
+            :lg="8"
+            ><Card
+              ><Statistic
+                :title="metric.label"
+                :value="stats[metric.key]" /></Card></Col
         ></Row>
         <h3 style="margin: 24px 0 12px">每日导出（UTC 日期）</h3>
         <Table

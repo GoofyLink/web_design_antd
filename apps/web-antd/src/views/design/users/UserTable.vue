@@ -69,7 +69,12 @@ const handleChange: TableProps<DesignUser>['onChange'] = (value) =>
         }}</Tag></template
       >
       <template v-else-if="column.key === 'action'">
-        <Button type="link" size="small" @click="emit('detail', record as DesignUser)">详情</Button>
+        <Button
+          type="link"
+          size="small"
+          @click="emit('detail', record as DesignUser)"
+          >详情</Button
+        >
         <Button
           v-if="canQuota"
           type="link"
@@ -77,7 +82,11 @@ const handleChange: TableProps<DesignUser>['onChange'] = (value) =>
           @click="emit('quota', record as DesignUser)"
           >任务额度</Button
         >
-        <Button v-if="canEdit" type="link" size="small" @click="emit('edit', record as DesignUser)"
+        <Button
+          v-if="canEdit"
+          type="link"
+          size="small"
+          @click="emit('edit', record as DesignUser)"
           >编辑</Button
         >
         <Button
@@ -93,8 +102,8 @@ const handleChange: TableProps<DesignUser>['onChange'] = (value) =>
           size="small"
           :danger="record.status === 'active'"
           @click="emit('toggle', record as DesignUser)"
-          >{{ record.status === 'active' ? '停用' : '启用' }}</Button><span
-          v-if="!canStatus && !canEdit && !canPassword && !canQuota"
+          >{{ record.status === 'active' ? '停用' : '启用' }}</Button
+        ><span v-if="!canStatus && !canEdit && !canPassword && !canQuota"
           >—</span
         ></template
       >

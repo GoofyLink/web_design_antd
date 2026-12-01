@@ -72,20 +72,30 @@ async function changePassword() {
 </script>
 <template>
   <Page title="个人中心" description="维护当前管理员资料和登录密码。"
-    ><Alert v-if="error" :message="error" type="error" show-icon style="margin-bottom: 16px" /><Row
-      :gutter="[24, 24]"
+    ><Alert
+      v-if="error"
+      :message="error"
+      type="error"
+      show-icon
+      style="margin-bottom: 16px"
+    /><Row :gutter="[24, 24]"
       ><Col :xs="24" :lg="12"
         ><Card title="个人资料"
           ><Form layout="vertical" :disabled="busy"
-            ><FormItem label="管理员账号"><Input :value="profile.username" disabled /></FormItem
+            ><FormItem label="管理员账号"
+              ><Input :value="profile.username" disabled /></FormItem
             ><FormItem label="姓名"
               ><Input
                 v-model:value="profile.nickname"
                 :maxlength="64"
                 aria-label="管理员姓名" /></FormItem
             ><FormItem v-if="profile.avatar" label="头像"
-              ><Button @click="profile.avatar = ''">清除现有头像</Button></FormItem
-            ><Button type="primary" :loading="busy" @click="save">保存资料</Button></Form
+              ><Button @click="profile.avatar = ''"
+                >清除现有头像</Button
+              ></FormItem
+            ><Button type="primary" :loading="busy" @click="save"
+              >保存资料</Button
+            ></Form
           ></Card
         ></Col
       ><Col :xs="24" :lg="12"
@@ -108,7 +118,9 @@ async function changePassword() {
               type="info"
               show-icon
               style="margin-bottom: 16px"
-            /><Button type="primary" :loading="busy" @click="changePassword">修改密码</Button></Form
+            /><Button type="primary" :loading="busy" @click="changePassword"
+              >修改密码</Button
+            ></Form
           ></Card
         ></Col
       ></Row

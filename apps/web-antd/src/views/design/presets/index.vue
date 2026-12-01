@@ -14,8 +14,19 @@ import {
 } from 'ant-design-vue';
 import { onBeforeRouteLeave } from 'vue-router';
 import { useCanvasPresets } from './useCanvasPresets';
-const { items, version, busy, error, dirty, canWrite, load, save, add, move, remove } =
-  useCanvasPresets();
+const {
+  items,
+  version,
+  busy,
+  error,
+  dirty,
+  canWrite,
+  load,
+  save,
+  add,
+  move,
+  remove,
+} = useCanvasPresets();
 const columns = [
   { title: '名称', key: 'name', width: 220 },
   { title: '分类', key: 'category', width: 160 },
@@ -25,10 +36,12 @@ const columns = [
   { title: '排序 / 操作', key: 'actions', width: 230 },
 ];
 async function submit() {
-  if (await save()) message.success('推荐尺寸已保存，前台重新打开创建窗口即可读取');
+  if (await save())
+    message.success('推荐尺寸已保存，前台重新打开创建窗口即可读取');
 }
 function reload() {
-  if (dirty.value) Modal.confirm({ title: '放弃未保存的修改并重新加载？', onOk: load });
+  if (dirty.value)
+    Modal.confirm({ title: '放弃未保存的修改并重新加载？', onOk: load });
   else void load();
 }
 function deleteItem(index: number) {
@@ -38,15 +51,22 @@ function deleteItem(index: number) {
     onOk: () => remove(index),
   });
 }
-onBeforeRouteLeave(() => !dirty.value || window.confirm('尺寸配置尚未保存，确定离开？'));
+onBeforeRouteLeave(
+  () => !dirty.value || window.confirm('尺寸配置尚未保存，确定离开？'),
+);
 </script>
 <template>
-  <Page title="画布推荐尺寸" description="维护前台“新增画布”中的推荐尺寸，按列表顺序展示。"
+  <Page
+    title="画布推荐尺寸"
+    description="维护前台“新增画布”中的推荐尺寸，按列表顺序展示。"
     ><Card :bordered="false" title="尺寸配置"
       ><template #extra
         ><Space
           ><Button :loading="busy" @click="reload">重新加载</Button
-          ><Button v-if="canWrite" :disabled="busy || !version || items.length >= 100" @click="add"
+          ><Button
+            v-if="canWrite"
+            :disabled="busy || !version || items.length >= 100"
+            @click="add"
             >新增尺寸</Button
           ><Button
             v-if="canWrite"
@@ -70,11 +90,21 @@ onBeforeRouteLeave(() => !dirty.value || window.confirm('尺寸配置尚未保�
         class="presets-notice"
       /><Alert
         v-if="canWrite"
-        :message="dirty ? '有未保存的修改，请点击右上角“保存配置”使其生效。' : '点击“新增尺寸”添加；直接修改表格中的名称、分类、宽高和启用状态，支持移除与上下排序，最后点击“保存配置”。'"
+        :message="
+          dirty
+            ? '有未保存的修改，请点击右上角“保存配置”使其生效。'
+            : '点击“新增尺寸”添加；直接修改表格中的名称、分类、宽高和启用状态，支持移除与上下排序，最后点击“保存配置”。'
+        "
         :type="dirty ? 'warning' : 'info'"
         show-icon
         class="presets-notice"
-      /><Alert v-if="error" :message="error" type="error" show-icon class="presets-notice" /><Table
+      /><Alert
+        v-if="error"
+        :message="error"
+        type="error"
+        show-icon
+        class="presets-notice"
+      /><Table
         :columns="columns"
         :data-source="items"
         row-key="id"
@@ -113,14 +143,21 @@ onBeforeRouteLeave(() => !dirty.value || window.confirm('尺寸配置尚未保�
             un-checked-children="关"
             @change="dirty = true"
           /><Space v-else-if="column.key === 'actions' && canWrite"
-            ><Button size="small" :disabled="busy || index === 0" @click="move(index, -1)"
+            ><Button
+              size="small"
+              :disabled="busy || index === 0"
+              @click="move(index, -1)"
               >上移</Button
             ><Button
               size="small"
               :disabled="busy || index === items.length - 1"
               @click="move(index, 1)"
               >下移</Button
-            ><Button size="small" danger :disabled="busy" @click="deleteItem(index)"
+            ><Button
+              size="small"
+              danger
+              :disabled="busy"
+              @click="deleteItem(index)"
               >移除</Button
             ></Space
           ></template

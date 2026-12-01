@@ -62,7 +62,9 @@
     "test:unit": "vitest run --dom",
     "test:e2e": "turbo run test:e2e",
     "update:deps": "npx taze -r -w",
-    "version": "changeset version && npm install"
+    "version": "changeset version && npm install",
+    "format:code": "oxfmt apps packages internal scripts tests",
+    "format:check": "oxfmt --check apps packages internal scripts tests"
   },
   "dependencies": {},
   "devDependencies": {

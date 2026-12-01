@@ -1,5 +1,6 @@
 /**
- * 该文件可自行根据业务逻辑进行调整
+ * 管理端请求边界：附加身份令牌、解包业务响应、刷新会话并统一提示错误。
+ * 管理权限仍由后端逐接口校验，不由此客户端决定。
  */
 import type { RequestClientOptions } from '@vben/request';
 
@@ -103,11 +104,9 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   });
   client.addResponseInterceptor(
     errorMessageResponseInterceptor((msg: string, error) => {
-      // 这里可以根据业务进行定制,你可以拿到 error 内的信息进行定制化处理，根据不同的 code 做不同的提示，而不是直接使用 message.error 提示 msg
-      // 当前mock接口返回的错误字段是 error 或者 message
+      // 优先展示服务端业务说明；兼容 error 字段，未提供说明时使用 HTTP 错误提示。
       const responseData = error?.response?.data ?? {};
       const errorMessage = responseData?.error ?? responseData?.message ?? '';
-      // 如果没有错误信息，则会根据状态码进行提示
       message.error(errorMessage || msg);
     }),
   );

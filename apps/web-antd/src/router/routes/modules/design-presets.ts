@@ -1,6 +1,16 @@
 import type { RouteRecordRaw } from 'vue-router';
 const routes: RouteRecordRaw[] = [
   {
+    name: 'DesignEditorSettings',
+    path: '/design-editor-settings',
+    component: () => import('#/views/design/editor/index.vue'),
+    meta: {
+      title: '前台编辑器配置',
+      icon: 'lucide:sliders-horizontal',
+      order: 3,
+    },
+  },
+  {
     name: 'DesignCanvasPresets',
     path: '/design-canvas-presets',
     component: () => import('#/views/design/presets/index.vue'),

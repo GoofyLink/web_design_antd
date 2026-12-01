@@ -32,7 +32,13 @@ const permissions = ref<{ code: string; name: string }[]>([]),
   id = ref(''),
   form = ref({ code: '', name: '', permissions: [] as string[] });
 const keyword = ref('');
-const filteredRows = computed(() => rows.value.filter(role => `${role.name} ${role.code}`.toLowerCase().includes(keyword.value.trim().toLowerCase())));
+const filteredRows = computed(() =>
+  rows.value.filter((role) =>
+    `${role.name} ${role.code}`
+      .toLowerCase()
+      .includes(keyword.value.trim().toLowerCase()),
+  ),
+);
 const columns = [
   { title: '角色名称', dataIndex: 'name' },
   { title: '角色代码', dataIndex: 'code' },
@@ -57,7 +63,10 @@ function edit(role?: Role) {
   open.value = true;
 }
 async function save() {
-  if (!/^[a-zA-Z0-9_]{3,32}$/.test(form.value.code) || !form.value.name.trim()) {
+  if (
+    !/^[a-zA-Z0-9_]{3,32}$/.test(form.value.code) ||
+    !form.value.name.trim()
+  ) {
     error.value = '角色代码须为3–32位字母、数字或下划线，并填写角色名称';
     return;
   }
@@ -79,12 +88,17 @@ function remove(role: Role) {
 }
 </script>
 <template>
-  <Page title="角色与权限" description="按岗位分配管理权限。内置超级管理员角色不可修改或删除。"
+  <Page
+    title="角色与权限"
+    description="按岗位分配管理权限。内置超级管理员角色不可修改或删除。"
     ><Card
       ><template #extra
         ><Space
           ><Button :loading="busy" @click="load">刷新</Button
-          ><Button v-if="access.accessCodes.includes('role:write')" type="primary" @click="edit()"
+          ><Button
+            v-if="access.accessCodes.includes('role:write')"
+            type="primary"
+            @click="edit()"
             >新增角色</Button
           ></Space
         ></template
@@ -93,7 +107,12 @@ function remove(role: Role) {
         :message="error"
         type="error"
         show-icon
-      /><InputSearch v-model:value="keyword" placeholder="搜索角色名称或代码" allow-clear style="max-width:320px;margin-bottom:16px" /><Table
+      /><InputSearch
+        v-model:value="keyword"
+        placeholder="搜索角色名称或代码"
+        allow-clear
+        style="max-width: 320px; margin-bottom: 16px"
+      /><Table
         v-if="allowed"
         :columns="columns"
         :data-source="filteredRows"
@@ -102,7 +121,8 @@ function remove(role: Role) {
         :pagination="{ pageSize: 15 }"
         ><template #bodyCell="{ column, record }"
           ><div v-if="column.key === 'permissions'">
-            <Tag v-if="record.code === 'super_admin'" color="purple">全部权限</Tag
+            <Tag v-if="record.code === 'super_admin'" color="purple"
+              >全部权限</Tag
             ><Tag v-for="code in record.permissions" :key="code">{{
               permissions.find((p) => p.code === code)?.name || code
             }}</Tag>
@@ -114,7 +134,9 @@ function remove(role: Role) {
               access.accessCodes.includes('role:write')
             "
             ><Button :disabled="busy" @click="edit(record as Role)">编辑</Button
-            ><Button danger :disabled="busy" @click="remove(record as Role)">删除</Button></Space
+            ><Button danger :disabled="busy" @click="remove(record as Role)"
+              >删除</Button
+            ></Space
           ></template
         ></Table
       ></Card
@@ -127,16 +149,27 @@ function remove(role: Role) {
       :closable="!busy"
       :cancel-button-props="{ disabled: busy }"
       @ok="save"
-      ><Alert v-if="error" :message="error" type="error" /><Form layout="vertical" :disabled="busy"
+      ><Alert v-if="error" :message="error" type="error" /><Form
+        layout="vertical"
+        :disabled="busy"
         ><FormItem label="角色名称" required
-          ><Input v-model:value="form.name" :maxlength="64" aria-label="角色名称" /></FormItem
+          ><Input
+            v-model:value="form.name"
+            :maxlength="64"
+            aria-label="角色名称" /></FormItem
         ><FormItem label="角色代码" required
-          ><Input v-model:value="form.code" :maxlength="32" aria-label="角色代码" /></FormItem
+          ><Input
+            v-model:value="form.code"
+            :maxlength="32"
+            aria-label="角色代码" /></FormItem
         ><FormItem label="分配权限"
           ><CheckboxGroup
             v-model:value="form.permissions"
             :options="
-              permissions.map((p) => ({ label: p.name + ' (' + p.code + ')', value: p.code }))
+              permissions.map((p) => ({
+                label: p.name + ' (' + p.code + ')',
+                value: p.code,
+              }))
             "
             class="permission-options" /></FormItem></Form></Modal
   ></Page>

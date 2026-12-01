@@ -18,10 +18,8 @@ import {
 import { requestClient } from '#/api/request';
 import { useDesignList } from '../useDesignList';
 import type { Category } from './types';
-const { allowed, rows, busy, error, load, run, access } = useDesignList<Category>(
-  '/categories',
-  'category:read',
-);
+const { allowed, rows, busy, error, load, run, access } =
+  useDesignList<Category>('/categories', 'category:read');
 const open = ref(false),
   editing = ref(''),
   form = ref({ name: '', sort: 0, status: 'active' });
@@ -33,7 +31,11 @@ const columns = [
 ];
 function edit(row?: Category) {
   editing.value = row?.id || '';
-  form.value = { name: row?.name || '', sort: row?.sort || 0, status: row?.status || 'active' };
+  form.value = {
+    name: row?.name || '',
+    sort: row?.sort || 0,
+    status: row?.status || 'active',
+  };
   open.value = true;
 }
 async function save() {
@@ -47,7 +49,10 @@ async function save() {
           ...form.value,
           name: form.value.name.trim(),
         })
-      : requestClient.post('/categories', { ...form.value, name: form.value.name.trim() }),
+      : requestClient.post('/categories', {
+          ...form.value,
+          name: form.value.name.trim(),
+        }),
   );
   if (ok) open.value = false;
 }
@@ -89,8 +94,14 @@ function remove(row: Category) {
             v-if="column.key === 'status'"
             :color="record.status === 'active' ? 'green' : 'default'"
             >{{ record.status === 'active' ? '启用' : '停用' }}</Tag
-          ><Space v-if="column.key === 'actions' && access.accessCodes.includes('category:write')"
-            ><Button :disabled="busy" @click="edit(rows.find((r) => r.id === record.id))"
+          ><Space
+            v-if="
+              column.key === 'actions' &&
+              access.accessCodes.includes('category:write')
+            "
+            ><Button
+              :disabled="busy"
+              @click="edit(rows.find((r) => r.id === record.id))"
               >编辑</Button
             ><Button danger :disabled="busy" @click="remove(record as Category)"
               >删除</Button
@@ -106,7 +117,9 @@ function remove(row: Category) {
       :closable="!busy"
       :cancel-button-props="{ disabled: busy }"
       @ok="save"
-      ><Alert v-if="error" :message="error" type="error" /><Form layout="vertical" :disabled="busy"
+      ><Alert v-if="error" :message="error" type="error" /><Form
+        layout="vertical"
+        :disabled="busy"
         ><FormItem label="分类名称" required
           ><Input v-model:value="form.name" :maxlength="64" /></FormItem
         ><FormItem label="排序（数字小的在前）"

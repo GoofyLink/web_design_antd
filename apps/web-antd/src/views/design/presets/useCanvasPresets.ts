@@ -9,6 +9,10 @@ export interface CanvasPreset {
   height: number;
   enabled: boolean;
 }
+/**
+ * 推荐画布尺寸按数组顺序展示，保存整个列表并携带 version 做并发检查。
+ * 空列表是合法配置；删除预设不改变已创建作品的尺寸。
+ */
 export function useCanvasPresets() {
   const store = useAccessStore();
   const canWrite = computed(() => store.accessCodes.includes('canvas:write'));
@@ -24,9 +28,10 @@ export function useCanvasPresets() {
       // Permissions may have changed since login (for example after a migration).
       const codes = await requestClient.get<string[]>('/auth/codes');
       store.setAccessCodes(codes);
-      const data = await requestClient.get<{ items: CanvasPreset[]; version: number }>(
-        '/canvas-presets',
-      );
+      const data = await requestClient.get<{
+        items: CanvasPreset[];
+        version: number;
+      }>('/canvas-presets');
       items.value = data.items;
       version.value = data.version;
       dirty.value = false;
@@ -41,10 +46,10 @@ export function useCanvasPresets() {
     busy.value = true;
     error.value = '';
     try {
-      const data = await requestClient.put<{ version: number; items: CanvasPreset[] }>(
-        '/canvas-presets',
-        { version: version.value, items: items.value },
-      );
+      const data = await requestClient.put<{
+        version: number;
+        items: CanvasPreset[];
+      }>('/canvas-presets', { version: version.value, items: items.value });
       version.value = data.version;
       items.value = data.items;
       dirty.value = false;
@@ -79,5 +84,17 @@ export function useCanvasPresets() {
     dirty.value = true;
   }
   onMounted(load);
-  return { items, version, busy, error, dirty, canWrite, load, save, add, move, remove };
+  return {
+    items,
+    version,
+    busy,
+    error,
+    dirty,
+    canWrite,
+    load,
+    save,
+    add,
+    move,
+    remove,
+  };
 }

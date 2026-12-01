@@ -3,10 +3,21 @@ import { Page } from '@vben/common-ui';
 import { Alert, Button, Card, Space, Table, Tag } from 'ant-design-vue';
 import ProviderModal from './ProviderModal.vue';
 import { useProviders } from './useProviders';
-const props = withDefaults(defineProps<{ kind?: 'image' | 'renderer' }>(), { kind: 'image' });
-const { canWrite, rows, loading, saving, error, open, editing, load, edit, save } = useProviders(
-  props.kind,
-);
+const props = withDefaults(defineProps<{ kind?: 'image' | 'renderer' }>(), {
+  kind: 'image',
+});
+const {
+  canWrite,
+  rows,
+  loading,
+  saving,
+  error,
+  open,
+  editing,
+  load,
+  edit,
+  save,
+} = useProviders(props.kind);
 const columns = [
   { title: '服务名称', dataIndex: 'name', key: 'name', width: 170 },
   { title: '模型', dataIndex: 'model', key: 'model', width: 170 },
@@ -25,11 +36,21 @@ const columns = [
         : '公司管理员自行填写图片服务地址、模型与密钥。当前阶段只管理配置，不调用真实 AI 服务。'
     "
     ><Card :bordered="false"
-      ><template #title>{{ kind === 'renderer' ? '渲染服务' : '图片服务' }}</template> ><template
-        #extra
+      ><template #title>{{
+        kind === 'renderer' ? '渲染服务' : '图片服务'
+      }}</template>
+      ><template #extra
         ><Space
-          ><Button :loading="loading" :disabled="!canWrite || saving" @click="load">刷新</Button
-          ><Button v-if="canWrite" type="primary" :disabled="loading || saving" @click="edit()"
+          ><Button
+            :loading="loading"
+            :disabled="!canWrite || saving"
+            @click="load"
+            >刷新</Button
+          ><Button
+            v-if="canWrite"
+            type="primary"
+            :disabled="loading || saving"
+            @click="edit()"
             >新增服务</Button
           ></Space
         ></template
@@ -62,9 +83,10 @@ const columns = [
         :pagination="{ pageSize: 10 }"
         :locale="{ emptyText: '尚未配置服务，点击新增服务开始' }"
         ><template #bodyCell="{ column, record }"
-          ><Tag v-if="column.key === 'key'" :color="record.hasKey ? 'green' : 'default'">{{
-            record.hasKey ? '已配置' : '未配置'
-          }}</Tag
+          ><Tag
+            v-if="column.key === 'key'"
+            :color="record.hasKey ? 'green' : 'default'"
+            >{{ record.hasKey ? '已配置' : '未配置' }}</Tag
           ><Tag
             v-else-if="column.key === 'status'"
             :color="record.status === 'active' ? 'blue' : 'default'"

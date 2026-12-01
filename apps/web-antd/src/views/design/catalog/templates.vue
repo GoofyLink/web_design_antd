@@ -1,7 +1,17 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { Page } from '@vben/common-ui';
-import { Alert, Button, Card, InputSearch, Modal, Select, Space, Table, Tag } from 'ant-design-vue';
+import {
+  Alert,
+  Button,
+  Card,
+  InputSearch,
+  Modal,
+  Select,
+  Space,
+  Table,
+  Tag,
+} from 'ant-design-vue';
 import { requestClient } from '#/api/request';
 import { useDesignList } from '../useDesignList';
 import TemplateForm from './TemplateForm.vue';
@@ -30,7 +40,11 @@ const categories = ref<Category[]>([]),
   historyTemplate = ref(''),
   historyTotal = ref(0),
   historyPage = ref(1);
-const labels: Record<string, string> = { draft: '草稿', published: '已发布', offline: '已下架' };
+const labels: Record<string, string> = {
+  draft: '草稿',
+  published: '已发布',
+  offline: '已下架',
+};
 const columns = [
   { title: '模板', key: 'template', width: 300 },
   { title: '状态', key: 'status', width: 120 },
@@ -49,7 +63,9 @@ onMounted(async () => {
 async function edit(id?: string) {
   error.value = '';
   try {
-    editing.value = id ? await requestClient.get<Template>('/templates/' + id) : undefined;
+    editing.value = id
+      ? await requestClient.get<Template>('/templates/' + id)
+      : undefined;
     formOpen.value = true;
   } catch (e) {
     error.value = (e as Error).message;
@@ -69,9 +85,13 @@ async function save(content: TemplateContent) {
 function transition(row: Template, action: string) {
   Modal.confirm({
     title:
-      ({ publish: '发布模板', offline: '下架模板', delete: '删除模板' } as Record<string, string>)[
-        action
-      ] + '？',
+      (
+        {
+          publish: '发布模板',
+          offline: '下架模板',
+          delete: '删除模板',
+        } as Record<string, string>
+      )[action] + '？',
     content:
       action === 'publish'
         ? '发布后前台即可搜索和套用本次草稿。'
@@ -79,14 +99,20 @@ function transition(row: Template, action: string) {
     onOk: () =>
       run(() =>
         action === 'delete'
-          ? requestClient.delete('/templates/' + row.id, { data: { version: row.version } })
-          : requestClient.post('/templates/' + row.id + '/' + action, { version: row.version }),
+          ? requestClient.delete('/templates/' + row.id, {
+              data: { version: row.version },
+            })
+          : requestClient.post('/templates/' + row.id + '/' + action, {
+              version: row.version,
+            }),
       ),
   });
 }
 async function showPreview(id: string) {
   try {
-    const data = await requestClient.get<Template>('/templates/' + id + '/preview');
+    const data = await requestClient.get<Template>(
+      '/templates/' + id + '/preview',
+    );
     preview.value = data.draft;
   } catch (e) {
     error.value = (e as Error).message;
@@ -118,7 +144,9 @@ async function revision(id: string) {
 }
 </script>
 <template>
-  <Page title="设计模板" description="维护模板草稿、预览画布并发布到前台。发布修订保留历史记录。"
+  <Page
+    title="设计模板"
+    description="维护模板草稿、预览画布并发布到前台。发布修订保留历史记录。"
     ><Card
       ><template #extra
         ><Space
@@ -164,7 +192,9 @@ async function revision(id: string) {
             <strong>{{ record.draft.title }}</strong>
             <p>{{ record.draft.width }} × {{ record.draft.height }} px</p>
           </div>
-          <Tag v-else-if="column.key === 'status'">{{ labels[record.status] }}</Tag
+          <Tag v-else-if="column.key === 'status'">{{
+            labels[record.status]
+          }}</Tag
           ><Space v-else-if="column.key === 'actions'" wrap
             ><Button size="small" @click="showPreview(record.id)">预览</Button
             ><Button size="small" @click="history(record.id)">修订</Button
@@ -182,7 +212,8 @@ async function revision(id: string) {
               >发布草稿</Button
             ><Button
               v-if="
-                record.status === 'published' && access.accessCodes.includes('template:publish')
+                record.status === 'published' &&
+                access.accessCodes.includes('template:publish')
               "
               size="small"
               :disabled="busy"
@@ -207,7 +238,11 @@ async function revision(id: string) {
       :error="error"
       @save="save"
       @close="formOpen = false"
-    /><TemplatePreview v-if="preview" :content="preview" @close="preview = undefined" /><Modal
+    /><TemplatePreview
+      v-if="preview"
+      :content="preview"
+      @close="preview = undefined"
+    /><Modal
       :open="!!historyTemplate"
       title="发布修订"
       :footer="null"

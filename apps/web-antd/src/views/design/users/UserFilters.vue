@@ -11,7 +11,12 @@ const options = [
 ];
 </script>
 <template>
-  <Form :model="{ keyword, status }" layout="inline" class="user-filters" @finish="emit('search')">
+  <Form
+    :model="{ keyword, status }"
+    layout="inline"
+    class="user-filters"
+    @finish="emit('search')"
+  >
     <FormItem label="登录账号"
       ><Input
         v-model:value="keyword"
@@ -24,7 +29,8 @@ const options = [
     /></FormItem>
     <FormItem
       ><Space
-        ><Button type="primary" html-type="submit" :loading="loading">查询</Button
+        ><Button type="primary" html-type="submit" :loading="loading"
+          >查询</Button
         ><Button @click="emit('reset')">重置</Button></Space
       ></FormItem
     >
