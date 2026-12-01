@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 上游密码表单演示，仅显示成功提示；实际改密接口位于个人中心 index.vue。
+ */
 import type { VbenFormSchema } from '#/adapter/form';
 
 import { computed } from 'vue';
@@ -50,6 +53,7 @@ const formSchema = computed((): VbenFormSchema[] => {
   ];
 });
 
+/** 展示示例成功提示，不发送修改密码请求。 */
 function handleSubmit() {
   message.success('密码修改成功');
 }

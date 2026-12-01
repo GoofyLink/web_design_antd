@@ -6,6 +6,9 @@
  3. 支持自定义权限码和角色的判断逻辑
 -->
 <script lang="ts" setup>
+/**
+ * @file 权限展示容器，以角色或权限码判断是否渲染默认插槽。
+ */
 import { computed } from 'vue';
 
 import { useAccess } from './use-access';

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 当前管理员个人中心，连接资料保存与修改本人密码接口。
+ */
 import { onMounted, ref } from 'vue';
 import { Page } from '@vben/common-ui';
 import {
@@ -27,6 +30,7 @@ onMounted(async () => {
     error.value = (e as Error).message;
   }
 });
+/** 保存昵称与头像后同步全局管理员资料。 */
 async function save() {
   busy.value = true;
   error.value = '';
@@ -43,6 +47,7 @@ async function save() {
     busy.value = false;
   }
 }
+/** 校验原密码与新密码字节数，修改成功后清空输入并退出登录。 */
 async function changePassword() {
   error.value = '';
   const length = new TextEncoder().encode(password.value.newPassword).length;

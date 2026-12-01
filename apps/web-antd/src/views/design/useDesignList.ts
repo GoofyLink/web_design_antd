@@ -1,3 +1,6 @@
+/**
+ * @file 管理端列表公共状态：统一读取权限、分页、错误和操作后的刷新。
+ */
 import { computed, onMounted, ref, shallowRef } from 'vue';
 import { useAccessStore } from '@vben/stores';
 import { requestClient } from '#/api/request';
@@ -18,6 +21,7 @@ export function useDesignList<T>(path: string, permission: string) {
     error = shallowRef('');
   // 后发请求优先，防止快速切换筛选条件时旧响应覆盖新列表。
   let sequence = 0;
+  /** 读取当前筛选页，仅最新请求可更新列表与忙碌状态。 */
   async function load() {
     if (!allowed.value) return;
     const current = ++sequence;
@@ -49,6 +53,7 @@ export function useDesignList<T>(path: string, permission: string) {
       if (current === sequence) busy.value = false;
     }
   }
+  /** 串行执行一次写操作并刷新列表；写操作失败返回 false，刷新错误由 load 展示。 */
   async function run(action: () => Promise<unknown>) {
     if (busy.value) return false;
     busy.value = true;
@@ -65,10 +70,12 @@ export function useDesignList<T>(path: string, permission: string) {
       busy.value = false;
     }
   }
+  /** 筛选变化时回到第一页并发起加载。 */
   function search() {
     page.value = 1;
     void load();
   }
+  /** 切换到指定页码并重新读取列表。 */
   function paginate(next: number) {
     page.value = next;
     void load();

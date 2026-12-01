@@ -1,3 +1,6 @@
+/**
+ * @file 后台管理员与角色权限菜单。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 const routes: RouteRecordRaw[] = [
   {

@@ -1,3 +1,6 @@
+/**
+ * @file 共享全局水印实例；首次使用的组件注册卸载清理。
+ */
 import type { Watermark, WatermarkOptions } from 'watermark-js-plus';
 
 import { nextTick, onUnmounted, readonly, ref } from 'vue';
@@ -37,7 +40,9 @@ const cachedOptions = ref<Partial<WatermarkOptions>>({
   width: 160,
 });
 
+/** 提供全局共享水印的更新、销毁及只读实例引用。 */
 export function useWatermark() {
+  /** 懒加载水印库，合并缓存选项后创建实例。 */
   async function initWatermark(options: Partial<WatermarkOptions>) {
     const { Watermark } = await import('watermark-js-plus');
 
@@ -49,6 +54,7 @@ export function useWatermark() {
     await watermark.value?.create();
   }
 
+  /** 有实例时等待 DOM 更新后应用选项，否则初始化水印。 */
   async function updateWatermark(options: Partial<WatermarkOptions>) {
     if (watermark.value) {
       await nextTick();
@@ -61,6 +67,7 @@ export function useWatermark() {
     }
   }
 
+  /** 销毁当前共享水印并清空实例引用。 */
   function destroyWatermark() {
     if (watermark.value) {
       watermark.value.destroy();

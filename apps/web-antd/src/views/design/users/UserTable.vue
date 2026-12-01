@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 用户表格展示与操作事件出口，不直接执行修改；权限标志控制操作按钮。
+ */
 import type { TableProps } from 'ant-design-vue';
 import type { DesignUser } from './useDesignUsers';
 import { computed } from 'vue';
@@ -38,6 +41,7 @@ const pagination = computed(() => ({
   showQuickJumper: props.total > 20,
   showTotal: (total: number) => `共 ${total} 位用户`,
 }));
+/** 把 Ant Design 分页事件转换为父页面使用的一基页码。 */
 const handleChange: TableProps<DesignUser>['onChange'] = (value) =>
   emit('pageChange', value.current ?? 1);
 </script>

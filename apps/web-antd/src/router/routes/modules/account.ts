@@ -1,3 +1,6 @@
+/**
+ * @file 当前管理员个人中心路由。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 const routes: RouteRecordRaw[] = [
   {

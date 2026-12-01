@@ -1,3 +1,6 @@
+/**
+ * @file 验证延迟挂载与组合表单控件的原生输入元素仍能关联 label。
+ */
 import { createApp, h, nextTick } from 'vue';
 
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -5,6 +8,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { initComponentAdapter } from './component';
 import { initSetupVbenForm, useVbenForm } from './form';
 
+/** 等待异步组件、Vue 更新及下一轮任务，供标签关联断言使用。 */
 const flushPromises = async () => {
   await Promise.resolve();
   await nextTick();

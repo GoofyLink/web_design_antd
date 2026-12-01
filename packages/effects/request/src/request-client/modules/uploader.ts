@@ -1,3 +1,6 @@
+/**
+ * @file multipart 文件上传与请求头归一化，保留 Axios 的禁用默认头哨兵值。
+ */
 import type { RawAxiosHeaders, RawAxiosRequestHeaders } from 'axios';
 
 import type { RequestClient } from '../request-client';
@@ -25,6 +28,7 @@ function isAxiosHeadersInstance(value: object): boolean {
   );
 }
 
+/** 归一化上传请求头，保留 false/null 等控制默认头的值。 */
 function normalizeHeaders(
   headers: RequestClientConfig['headers'],
 ): RawAxiosRequestHeaders {
@@ -40,6 +44,7 @@ function normalizeHeaders(
   return Object.assign({}, AxiosHeaders.from(headers as RawAxiosHeaders));
 }
 
+/** 依附请求客户端的 multipart 上传模块。 */
 class FileUploader {
   private client: RequestClient;
 
@@ -47,6 +52,7 @@ class FileUploader {
     this.client = client;
   }
 
+  /** 把字段与数组项写入 FormData，跳过 undefined，再通过客户端提交。 */
   public async upload<T = any>(
     url: string,
     data: Record<string, any> & { file: Blob | File },

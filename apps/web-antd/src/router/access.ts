@@ -1,3 +1,6 @@
+/**
+ * @file 按偏好选择权限模式，映射页面与布局组件后生成可访问菜单和路由。
+ */
 import type {
   ComponentRecordType,
   GenerateMenuAndRoutesOptions,
@@ -14,6 +17,7 @@ import { $t } from '#/locales';
 
 const forbiddenComponent = () => import('#/views/_core/fallback/forbidden.vue');
 
+/** 组合页面映射、布局映射与菜单加载器，生成当前用户可访问的前端路由。 */
 async function generateAccess(options: GenerateMenuAndRoutesOptions) {
   const pageMap: ComponentRecordType = import.meta.glob('../views/**/*.vue');
 

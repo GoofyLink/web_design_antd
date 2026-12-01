@@ -1,3 +1,6 @@
+/**
+ * @file 使用 fetch 读取文本流并复用请求头拦截；onMessage 接收解码分块而非解析后的 SSE 事件。
+ */
 import type { AxiosRequestHeaders, InternalAxiosRequestConfig } from 'axios';
 
 import type { RequestClient } from '../request-client';
@@ -13,6 +16,7 @@ class SSE {
     this.client = client;
   }
 
+  /** 以 POST 方法调用流读取入口。 */
   public async postSSE(
     url: string,
     data?: any,
@@ -112,6 +116,7 @@ class SSE {
   }
 }
 
+/** 保持 Axios 式基础路径拼接，绝对地址原样返回，不执行地址安全校验。 */
 function safeJoinUrl(baseUrl: string | undefined, url: string): string {
   if (!baseUrl) {
     return url; // 没有 baseUrl，直接返回 url

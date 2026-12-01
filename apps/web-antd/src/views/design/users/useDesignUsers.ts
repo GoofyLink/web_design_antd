@@ -1,7 +1,11 @@
+/**
+ * @file 内部用户列表与账户操作；权限标志供界面使用，接口仍由服务端鉴权。
+ */
 import { computed, onMounted, ref } from 'vue';
 import { useAccessStore } from '@vben/stores';
 import { requestClient } from '#/api/request';
 
+/** 内部用户的列表及基础详情字段，不含密码和管理员角色。 */
 export interface DesignUser {
   id: string;
   username: string;
@@ -28,6 +32,7 @@ export function useDesignUsers() {
   const loading = ref(false),
     error = ref('');
   let generation = 0;
+  /** 读取用户分页，使用递增请求编号避免旧响应覆盖新筛选结果。 */
   async function load() {
     const current = ++generation;
     loading.value = true;
@@ -55,6 +60,7 @@ export function useDesignUsers() {
       if (current === generation) loading.value = false;
     }
   }
+  /** 创建前台内部账号，成功后回到第一页刷新。 */
   async function create(data: {
     username: string;
     password: string;
@@ -64,6 +70,7 @@ export function useDesignUsers() {
     page.value = 1;
     await load();
   }
+  /** 按当前状态切换账户启停，并重新获取列表。 */
   async function setStatus(item: DesignUser) {
     await requestClient.request(`/users/${item.id}/status`, {
       method: 'PATCH',
@@ -71,6 +78,7 @@ export function useDesignUsers() {
     });
     await load();
   }
+  /** 修改账号与姓名，成功后刷新列表。 */
   async function updateUser(
     id: string,
     data: { username: string; nickname: string },
@@ -78,6 +86,7 @@ export function useDesignUsers() {
     await requestClient.request(`/users/${id}`, { method: 'PATCH', data });
     await load();
   }
+  /** 提交新密码；会话撤销策略由服务端执行，客户端不保存密码。 */
   async function resetPassword(id: string, newPassword: string) {
     await requestClient.put(`/users/${id}/password`, { newPassword });
   }

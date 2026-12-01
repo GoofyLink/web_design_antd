@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * @file 上游仪表盘演示：访问来源环图，使用固定示例数据而非运营统计接口。
+ */
 import type { EchartsUIType } from '@vben/plugins/echarts';
 
 import { onMounted, ref } from 'vue';

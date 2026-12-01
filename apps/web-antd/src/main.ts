@@ -1,3 +1,6 @@
+/**
+ * @file 启动入口：按应用、版本和环境隔离偏好缓存，初始化完成后挂载后台。
+ */
 import { initPreferences } from '@vben/preferences';
 import { unmountGlobalLoading } from '@vben/utils';
 

@@ -1,6 +1,10 @@
+/**
+ * @file 维护推荐画布尺寸的有序列表，修改暂存本地后整体保存。
+ */
 import { computed, onMounted, ref, shallowRef } from 'vue';
 import { useAccessStore } from '@vben/stores';
 import { requestClient } from '#/api/request';
+/** 推荐尺寸条目，width 与 height 使用像素；id 在重排时保持不变。 */
 export interface CanvasPreset {
   id: string;
   name: string;
@@ -21,6 +25,7 @@ export function useCanvasPresets() {
     busy = shallowRef(false),
     error = shallowRef(''),
     dirty = shallowRef(false);
+  /** 刷新权限与整份配置，加载成功后清除未保存标记。 */
   async function load() {
     busy.value = true;
     error.value = '';
@@ -41,6 +46,7 @@ export function useCanvasPresets() {
       busy.value = false;
     }
   }
+  /** 携带配置版本提交整个列表，成功后使用服务端返回的顺序与版本。 */
   async function save() {
     if (busy.value || !canWrite.value || !version.value) return false;
     busy.value = true;
@@ -61,6 +67,7 @@ export function useCanvasPresets() {
       busy.value = false;
     }
   }
+  /** 追加带唯一标识的默认海报尺寸，仅修改本地列表。 */
   function add() {
     items.value.push({
       id: crypto.randomUUID(),
@@ -72,6 +79,7 @@ export function useCanvasPresets() {
     });
     dirty.value = true;
   }
+  /** 按相对位移重排条目，越界时不修改列表。 */
   function move(index: number, delta: number) {
     const next = index + delta;
     if (next < 0 || next >= items.value.length) return;
@@ -79,6 +87,7 @@ export function useCanvasPresets() {
     if (item) items.value.splice(next, 0, item);
     dirty.value = true;
   }
+  /** 移除本地条目并标记待保存，不删除已存在的作品。 */
   function remove(index: number) {
     items.value.splice(index, 1);
     dirty.value = true;

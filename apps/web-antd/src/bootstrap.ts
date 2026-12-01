@@ -1,3 +1,6 @@
+/**
+ * @file 注册组件适配器、国际化、状态、权限指令及路由后挂载 Vue 应用。
+ */
 import { createApp, watchEffect } from 'vue';
 
 import { registerAccessDirective } from '@vben/access';
@@ -16,6 +19,7 @@ import { initSetupVbenForm } from './adapter/form';
 import App from './app.vue';
 import { router } from './router';
 
+/** 按依赖顺序初始化应用服务；namespace 用于隔离持久化 store。 */
 async function bootstrap(namespace: string) {
   // 初始化组件适配器
   await initComponentAdapter();

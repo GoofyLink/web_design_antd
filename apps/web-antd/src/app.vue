@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * @file 应用根组件，将后台语言、深浅色及紧凑主题传给 Ant Design。
+ */
 import { computed } from 'vue';
 
 import { useAntdDesignTokens } from '@vben/hooks';

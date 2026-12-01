@@ -1,3 +1,6 @@
+/**
+ * @file 响应拦截预设：业务解包、401 刷新排队及通用错误提示。
+ */
 import type { RequestClient } from './request-client';
 import type { MakeErrorMessageFn, ResponseInterceptorConfig } from './types';
 
@@ -6,6 +9,7 @@ import { isFunction } from '@vben/utils';
 
 import axios from 'axios';
 
+/** 按 raw/body/data 策略返回响应；data 模式还验证业务成功码。 */
 export const defaultResponseInterceptor = ({
   // 已发布包的运行时契约：JS 消费方可能省略任一参数，省略时按上游
   // 语义回落到 code/data/0，参数类型因此标可选（默认值类型合法）。
@@ -46,6 +50,7 @@ export const defaultResponseInterceptor = ({
   };
 };
 
+/** 合并并发 401 的刷新流程，队列请求只重试一次；刷新失败统一重新认证。 */
 export const authenticateResponseInterceptor = ({
   client,
   doReAuthenticate,
@@ -122,6 +127,7 @@ export const authenticateResponseInterceptor = ({
   };
 };
 
+/** 把网络、超时与 HTTP 错误映射为提示，取消请求直接透传。 */
 export const errorMessageResponseInterceptor = (
   makeErrorMessage?: MakeErrorMessageFn,
 ): ResponseInterceptorConfig => {

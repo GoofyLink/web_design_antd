@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * @file 上游备用认证页面展示；当前管理员登录入口未开放此方式，不能视为已接入内部账户接口。
+ */
 import type { VbenFormSchema } from '@vben/common-ui';
 import type { Recordable } from '@vben/types';
 
@@ -28,6 +31,7 @@ const formSchema = computed((): VbenFormSchema[] => {
   ];
 });
 
+/** 保留忘记密码表单的提交占位，不发送邮件或修改账户。 */
 function handleSubmit(value: Recordable<any>) {
   void value;
 }

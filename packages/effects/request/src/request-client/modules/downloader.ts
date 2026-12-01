@@ -1,6 +1,10 @@
+/**
+ * @file 以 Blob 读取文件内容的请求封装，不负责保存到用户磁盘。
+ */
 import type { RequestClient } from '../request-client';
 import type { RequestClientConfig } from '../types';
 
+/** 下载请求配置，允许返回 Blob 正文或完整响应。 */
 type DownloadRequestConfig = {
   /**
    * 定义期望获得的数据类型。
@@ -10,6 +14,7 @@ type DownloadRequestConfig = {
   responseReturn?: 'body' | 'raw';
 } & Omit<RequestClientConfig, 'responseReturn'>;
 
+/** 复用客户端请求管线读取二进制内容的下载模块。 */
 class FileDownloader {
   private client: RequestClient;
 

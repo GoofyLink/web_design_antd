@@ -1,3 +1,6 @@
+/**
+ * @file 同步应用文案、Ant Design、Day.js 与 VXE 的语言资源及偏好。
+ */
 import type { Locale } from 'ant-design-vue/es/locale';
 
 import type { App } from 'vue';
@@ -50,8 +53,10 @@ const localeConfig = defineLocaleConfig({
   loadMessages: createMessageLoader(import.meta.glob('./langs/**/*.json')),
 });
 
+/** 当前应用已声明语言的联合类型。 */
 export type AppLocale = keyof typeof localeConfig.languages;
 
+/** 加载初始语言并同步偏好，保留调用方的语言切换回调。 */
 async function setupI18n(app: App, options: LocaleSetupOptions = {}) {
   await coreSetup(app, {
     ...localeConfig,

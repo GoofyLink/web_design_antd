@@ -1,3 +1,6 @@
+/**
+ * @file 创建应用路由器并注册公共与访问权限守卫。
+ */
 import {
   createRouter,
   createWebHashHistory,
@@ -29,6 +32,7 @@ const router = createRouter({
   // strict: true,
 });
 
+/** 移除动态注册的访问路由，并恢复基础路由集合。 */
 const resetRoutes = () => resetStaticRoutes(router, routes);
 
 // 创建路由守卫

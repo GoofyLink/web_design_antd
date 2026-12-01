@@ -1,3 +1,6 @@
+/**
+ * @file 把共享 CSS 主题变量适配到各 UI 库的主题 token，保留各库颜色格式约定。
+ */
 import { reactive, watch } from 'vue';
 
 import { preferences, usePreferences } from '@vben/preferences';

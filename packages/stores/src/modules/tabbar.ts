@@ -1,3 +1,6 @@
+/**
+ * @file 多标签页状态、固定页签与组件缓存管理，保留原有关闭和序列化约定。
+ */
 import type { ComputedRef, VNode } from 'vue';
 import type {
   RouteLocationNormalized,

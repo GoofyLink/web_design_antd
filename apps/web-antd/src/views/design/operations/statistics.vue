@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 内部运营指标：按选定天数查询统计，日导出数据采用服务端 UTC 分组。
+ */
 import { computed, onMounted, ref } from 'vue';
 import { Page } from '@vben/common-ui';
 import { useAccessStore } from '@vben/stores';
@@ -14,6 +17,7 @@ import {
   Table,
 } from 'ant-design-vue';
 import { requestClient } from '#/api/request';
+/** 运营统计响应，dailyExportsUTC 的日期按 UTC 分组。 */
 interface Stats {
   users: number;
   designs: number;
@@ -37,6 +41,7 @@ const metrics = [
   { key: 'exports_succeeded' as const, label: '区间导出成功' },
   { key: 'exports_failed' as const, label: '区间导出失败' },
 ];
+/** 以当前时刻为终点计算查询区间，无读取权限时不发请求。 */
 async function load() {
   if (!allowed.value) return;
   busy.value = true;

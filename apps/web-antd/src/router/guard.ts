@@ -1,3 +1,6 @@
+/**
+ * @file 协调路由加载进度、登录重定向及首次访问时的动态菜单生成。
+ */
 import type { Router } from 'vue-router';
 
 import { LOGIN_PATH } from '@vben/constants';

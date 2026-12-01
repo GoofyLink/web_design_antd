@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 用户筛选表单：通过 v-model 同步条件，搜索和重置交由父页面执行。
+ */
 import { Button, Form, FormItem, Input, Select, Space } from 'ant-design-vue';
 const keyword = defineModel<string>('keyword', { required: true });
 const status = defineModel<string>('status', { required: true });

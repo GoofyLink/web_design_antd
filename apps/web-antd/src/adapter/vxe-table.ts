@@ -1,3 +1,6 @@
+/**
+ * @file 配置 VXE 表格默认行为与单元格渲染器，统一接入应用表单适配层。
+ */
 import type { FormValues } from '@vben/common-ui';
 import type { VxeTableGridOptions } from '@vben/plugins/vxe-table';
 
@@ -71,6 +74,7 @@ setupVbenVxeTable({
   useVbenForm,
 });
 
+/** 以应用表单组件类型包装公共 VXE Grid。 */
 export const useVbenVxeGrid = <
   T extends Record<string, any>,
   TFormValues extends FormValues = FormValues,

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 模板分类维护，写操作通过公共列表状态提交并刷新。
+ */
 import { ref } from 'vue';
 import { Page } from '@vben/common-ui';
 import {
@@ -29,6 +32,7 @@ const columns = [
   { title: '状态', key: 'status' },
   { title: '操作', key: 'actions' },
 ];
+/** 复制选中分类到表单；未选中时使用新增默认值。 */
 function edit(row?: Category) {
   editing.value = row?.id || '';
   form.value = {
@@ -38,6 +42,7 @@ function edit(row?: Category) {
   };
   open.value = true;
 }
+/** 校验并去除分类名称首尾空白后创建或更新。 */
 async function save() {
   if (!form.value.name.trim()) {
     error.value = '请输入分类名称';
@@ -56,6 +61,7 @@ async function save() {
   );
   if (ok) open.value = false;
 }
+/** 确认删除分类，是否仍被模板引用由服务端检查。 */
 function remove(row: Category) {
   Modal.confirm({
     title: '删除分类“' + row.name + '”？',

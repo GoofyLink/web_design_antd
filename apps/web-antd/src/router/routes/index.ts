@@ -1,3 +1,6 @@
+/**
+ * @file 组装基础路由与业务路由；当前动态加载范围仅 design* 和 account 模块。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 
 import { mergeRouteModules, traverseTreeValues } from '@vben/utils';

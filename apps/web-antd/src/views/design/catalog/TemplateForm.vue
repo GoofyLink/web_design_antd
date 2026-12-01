@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 模板元数据与内容草稿表单：支持画布编辑、封面上传及 JSON 导入。
+ */
 import { ref } from 'vue';
 import {
   Alert,
@@ -22,6 +25,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ save: [content: TemplateContent]; close: [] }>();
 const canvasOpen = ref(false);
+/** 接收画布编辑结果并关闭画布弹窗，保存仍由父页面负责。 */
 function applyDocument(document: Record<string, any>) {
   content.value.document = document;
   canvasOpen.value = false;
@@ -49,6 +53,7 @@ const tags = ref(content.value.tags.join(',')),
   license = ref(''),
   uploading = ref(false),
   localError = ref('');
+/** 重建单文字图层文档，会覆盖当前图层但保留模板元数据。 */
 function rebuild() {
   content.value.document = {
     version: '6.9.1',
@@ -70,6 +75,7 @@ function rebuild() {
     ],
   };
 }
+/** 确认后用简单文字排版替换当前文档。 */
 function simple() {
   Modal.confirm({
     title: '重建为简单文字模板？',
@@ -77,6 +83,7 @@ function simple() {
     onOk: rebuild,
   });
 }
+/** 校验封面格式、20 MiB 上限及授权说明，上传后记录素材 ID。 */
 async function upload(e: Event) {
   const input = e.target as HTMLInputElement,
     file = input.files?.[0];
@@ -106,6 +113,7 @@ async function upload(e: Event) {
     uploading.value = false;
   }
 }
+/** 导入不超过 5 MiB 的 Fabric 设计 JSON，仅替换内容和尺寸等设计字段。 */
 async function importFile(e: Event) {
   const input = e.target as HTMLInputElement,
     file = input.files?.[0];
@@ -131,6 +139,7 @@ async function importFile(e: Event) {
     localError.value = (e as Error).message;
   }
 }
+/** 校验标题、分类及像素限制，整理标签后向父页面发送独立内容副本。 */
 function submit() {
   localError.value = '';
   const c = content.value;

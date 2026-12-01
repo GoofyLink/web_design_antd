@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 滤镜、布局与 AI 画布建议配置表单，离开或重新加载前处理未保存修改。
+ */
 import { onBeforeRouteLeave } from 'vue-router';
 import { Page } from '@vben/common-ui';
 import {
@@ -37,6 +40,7 @@ const layoutOptions = [
   { label: '展示卡片', value: 'card' },
   { label: '介绍长图', value: 'detail' },
 ];
+/** 等待管理员确认是否放弃本地配置修改。 */
 function confirmDiscard() {
   return new Promise<boolean>((resolve) =>
     Modal.confirm({
@@ -46,6 +50,7 @@ function confirmDiscard() {
     }),
   );
 }
+/** 有未保存修改时先确认，再重新读取服务端配置。 */
 async function reload() {
   if (!dirty.value || (await confirmDiscard())) await load();
 }

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 推荐画布尺寸表格，提供本地编辑、排序、删除及整体保存入口。
+ */
 import { Page } from '@vben/common-ui';
 import {
   Alert,
@@ -35,15 +38,18 @@ const columns = [
   { title: '启用', key: 'enabled', width: 90 },
   { title: '排序 / 操作', key: 'actions', width: 230 },
 ];
+/** 保存整份尺寸配置，成功后提示前台重新读取。 */
 async function submit() {
   if (await save())
     message.success('推荐尺寸已保存，前台重新打开创建窗口即可读取');
 }
+/** 有本地修改时确认后重新加载，避免无提示丢弃编辑。 */
 function reload() {
   if (dirty.value)
     Modal.confirm({ title: '放弃未保存的修改并重新加载？', onOk: load });
   else void load();
 }
+/** 确认后移除本地尺寸条目，保存成功后才对前台生效。 */
 function deleteItem(index: number) {
   Modal.confirm({
     title: '从推荐列表移除这个尺寸？',

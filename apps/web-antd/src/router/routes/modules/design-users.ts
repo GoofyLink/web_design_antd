@@ -1,3 +1,6 @@
+/**
+ * @file 内部用户管理菜单入口。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 
 const routes: RouteRecordRaw[] = [

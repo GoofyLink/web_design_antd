@@ -1,3 +1,6 @@
+/**
+ * @file 维护应用时区并同步日期工具，支持注入自定义读取和保存实现。
+ */
 import { ref, unref } from 'vue';
 
 import { DEFAULT_TIME_ZONE_OPTIONS } from '@vben-core/preferences';
@@ -8,6 +11,7 @@ import {
 
 import { acceptHMRUpdate, defineStore } from 'pinia';
 
+/** 可选的时区读取、保存及选项加载回调。 */
 interface TimezoneHandler {
   getTimezone?: () => Promise<null | string | undefined>;
   getTimezoneOptions?: () => Promise<
@@ -42,6 +46,7 @@ const getDefaultTimezoneHandler = (): TimezoneHandler => {
  * 自定义时区处理模块
  */
 let customTimezoneHandler: null | Partial<TimezoneHandler> = null;
+/** 设置自定义时区处理回调，未提供项继续使用默认处理。 */
 const setTimezoneHandler = (handler: Partial<TimezoneHandler>) => {
   customTimezoneHandler = handler;
 };
@@ -104,6 +109,7 @@ const useTimezoneStore = defineStore(
       console.error('Failed to initialize timezone during store setup:', error);
     });
 
+    /** 从日期工具当前时区恢复 store 值，不向服务端提交。 */
     function $reset() {
       timezoneRef.value = getCurrentTimezone();
     }

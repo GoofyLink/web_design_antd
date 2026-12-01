@@ -1,3 +1,6 @@
+/**
+ * @file 专题、任务、统计、导出与审计菜单。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 const routes: RouteRecordRaw[] = [
   {

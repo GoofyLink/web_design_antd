@@ -1,3 +1,6 @@
+/**
+ * @file 共享菜单与动态路由生成，支持前端、后端及混合权限模式。
+ */
 import type { Component, DefineComponent } from 'vue';
 
 import type {
@@ -18,6 +21,7 @@ import {
   mapTree,
 } from '@vben/utils';
 
+/** 生成可访问路由并注册到传入 router，再由注册后的路由生成菜单；不替代服务端鉴权。 */
 async function generateAccessible(
   mode: AccessModeType,
   options: GenerateMenuAndRoutesOptions,

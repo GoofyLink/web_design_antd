@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 上游通知设置展示示例，字段值为本地示例数据。
+ */
 import { computed } from 'vue';
 
 import { ProfileNotificationSetting } from '@vben/common-ui';

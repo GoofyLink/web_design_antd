@@ -1,3 +1,6 @@
+/**
+ * @file 模板、分类与公共素材管理菜单。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 const routes: RouteRecordRaw[] = [
   {

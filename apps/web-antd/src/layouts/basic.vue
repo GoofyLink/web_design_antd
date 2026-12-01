@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * @file 后台主布局，组合个人菜单、锁屏、过期登录弹窗和水印。
+ */
 import { computed, watch } from 'vue';
 import { useRouter } from 'vue-router';
 
@@ -36,6 +39,7 @@ const avatar = computed(() => {
   return userStore.userInfo?.avatar ?? preferences.app.defaultAvatar;
 });
 
+/** 从布局主动退出时不保留当前页面的登录回跳参数。 */
 async function handleLogout() {
   await authStore.logout(false);
 }

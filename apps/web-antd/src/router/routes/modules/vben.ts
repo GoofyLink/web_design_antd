@@ -1,3 +1,6 @@
+/**
+ * @file 上游项目链接路由，当前业务路由聚合未加载此模块。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 
 import {

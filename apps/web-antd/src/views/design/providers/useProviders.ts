@@ -1,6 +1,10 @@
+/**
+ * @file 管理图片及渲染服务的配置与编辑弹窗，不执行厂商连接测试。
+ */
 import { computed, onMounted, ref, shallowRef } from 'vue';
 import { useAccessStore } from '@vben/stores';
 import { requestClient } from '#/api/request';
+/** 服务配置的脱敏读模型；hasKey 表示存在密钥，version 用于更新校验。 */
 export interface ImageProvider {
   id: string;
   name: string;
@@ -11,6 +15,7 @@ export interface ImageProvider {
   status: 'active' | 'disabled';
   version: number;
 }
+/** 服务编辑输入；空 apiKey 保留已有密钥，clearKey 表示主动清除。 */
 export interface ProviderForm {
   name: string;
   endpoint: string;
@@ -34,6 +39,7 @@ export function useProviders(kind: 'image' | 'renderer' = 'image') {
     error = shallowRef('');
   const open = shallowRef(false),
     editing = shallowRef<ImageProvider>();
+  /** 读取服务配置后按当前 kind 筛选；无写权限时不发请求。 */
   async function load() {
     if (!canWrite.value) return;
     loading.value = true;
@@ -48,11 +54,13 @@ export function useProviders(kind: 'image' | 'renderer' = 'image') {
       loading.value = false;
     }
   }
+  /** 选择待编辑服务；未传入服务时打开新增表单。 */
   function edit(provider?: ImageProvider) {
     error.value = '';
     editing.value = provider;
     open.value = true;
   }
+  /** 提交配置及当前版本，成功后关闭弹窗并刷新；失败保留编辑状态。 */
   async function save(form: ProviderForm) {
     if (saving.value || !canWrite.value) return;
     saving.value = true;

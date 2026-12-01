@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * @file 上游仪表盘演示：指标与图表组合页，使用固定示例数据而非运营统计接口。
+ */
 import type { AnalysisOverviewItem } from '@vben/common-ui';
 import type { TabOption } from '@vben/types';
 

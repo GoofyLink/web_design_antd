@@ -1,3 +1,6 @@
+/**
+ * @file 管理员登录、退出与刷新会话接口；刷新请求携带 Cookie，避免再次进入业务客户端刷新拦截。
+ */
 import { baseRequestClient, requestClient } from '#/api/request';
 
 export namespace AuthApi {
@@ -12,6 +15,7 @@ export namespace AuthApi {
     accessToken: string;
   }
 
+  /** 基础客户端返回的原始 HTTP 响应结构，data 内包含业务响应。 */
   export interface RefreshTokenResult {
     data: { code: number; data: LoginResult; message: string };
     status: number;

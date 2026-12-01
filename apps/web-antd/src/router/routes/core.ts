@@ -1,3 +1,6 @@
+/**
+ * @file 固定的登录、根入口及兜底页面定义，避免依赖登录后的菜单加载。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 
 import { LOGIN_PATH } from '@vben/constants';

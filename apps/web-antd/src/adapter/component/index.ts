@@ -1,4 +1,7 @@
 /**
+ * @file 注册 Ant Design 基础组件适配，包括模型转接、懒加载与表单标签关联。
+ */
+/**
  * 通用组件共同的使用的基础组件，原先放在 adapter/form 内部，限制了使用范围，这里提取出来，方便其他地方使用
  * 可用于 vben-form、vben-modal、vben-drawer 等组件使用,
  */
@@ -68,6 +71,7 @@ import { isEmpty } from '@vben/utils';
 
 import { message, Modal, notification } from 'ant-design-vue';
 
+/** 上传适配扩展选项；maxSize 按 MiB 校验，可选裁剪和拖拽排序。 */
 type AdapterUploadProps = UploadProps & {
   aspectRatio?: string;
   crop?: boolean;
@@ -131,6 +135,7 @@ const PreviewGroup = defineAsyncComponent(() =>
   import('ant-design-vue/es/image').then((res) => res.ImagePreviewGroup),
 );
 
+/** 为控件补充国际化占位文案，并透传插槽、属性与内部暴露的方法。 */
 const withDefaultPlaceholder = (
   component: Component,
   type: 'input' | 'select',
@@ -320,6 +325,7 @@ function cropImage(file: File, aspectRatio: string | undefined) {
       getCropImage: () => Promise<Blob | string | undefined>;
     }>(null);
 
+    /** 关闭裁剪弹窗，等待退出动画后释放临时地址并卸载动态容器。 */
     const closeModal = () => {
       open.value = false;
       setTimeout(() => {
@@ -427,6 +433,7 @@ const withPreviewUpload = () => {
         () => attrs?.aspectRatio ?? attrs?.['aspect-ratio'],
       );
 
+      /** 校验大小并按配置裁剪单图；非裁剪分支继续调用外部 beforeUpload。 */
       const handleBeforeUpload = async (
         file: UploadFile,
         originFileList: Array<File>,
@@ -456,6 +463,7 @@ const withPreviewUpload = () => {
         return attrs.beforeUpload?.(file) ?? true;
       };
 
+      /** 转发上传变化回调，过滤移除项后同步模型。 */
       const handleChange = (event: UploadChangeParam) => {
         try {
           attrs.handleChange?.(event);
@@ -472,11 +480,13 @@ const withPreviewUpload = () => {
         );
       };
 
+      /** 打开当前文件的图片预览。 */
       const handlePreview = async (file: UploadFile) => {
         previewVisible.value = true;
         await previewImage(file, previewVisible, fileList);
       };
 
+      /** 禁用时隐藏上传入口，否则使用调用方插槽或默认入口。 */
       const renderUploadButton = () => {
         if (attrs.disabled) return null;
         return isEmpty(slots)
@@ -493,6 +503,7 @@ const withPreviewUpload = () => {
 
       const styleId = `upload-drag-style-${uploadId}`;
 
+      /** 按当前上传实例的标识注入拖拽样式，避免覆盖其他上传控件。 */
       function injectDragStyle() {
         if (!document.querySelector(`[id="${styleId}"]`)) {
           const style = document.createElement('style');
@@ -505,10 +516,12 @@ const withPreviewUpload = () => {
         }
       }
 
+      /** 移除当前上传实例注入的样式。 */
       function removeDragStyle() {
         document.querySelector(`[id="${styleId}"]`)?.remove();
       }
 
+      /** 等待上传列表挂载后启用排序，容器缺失时最多补试五次。 */
       async function initSortable(retryCount = 0) {
         if (!draggable.value) return;
 
@@ -594,6 +607,7 @@ const withPreviewUpload = () => {
 };
 
 // 这里需要自行根据业务组件库进行适配，需要用到的组件都需要在这里类型说明
+/** 当前应用可在动态表单中使用的组件名称。 */
 export type ComponentType =
   | 'ApiCascader'
   | 'ApiSelect'
@@ -657,6 +671,7 @@ export interface ComponentPropsMap {
   Upload: AdapterUploadProps;
 }
 
+/** 注册 Ant Design 组件及共享消息实现，供表单和弹窗动态解析。 */
 async function initComponentAdapter() {
   const components: Partial<Record<ComponentType, Component>> = {
     // 如果你的组件体积比较大，可以使用异步加载

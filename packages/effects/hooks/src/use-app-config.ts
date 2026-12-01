@@ -1,3 +1,6 @@
+/**
+ * @file 读取开发环境变量或生产运行时配置，提供应用接口地址。
+ */
 import type {
   ApplicationConfig,
   VbenAdminProAppConfigRaw,

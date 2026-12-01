@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * @file 内部管理员账号密码登录入口，提交交由 auth store，其他登录方式隐藏。
+ */
 import type { VbenFormSchema } from '@vben/common-ui';
 import { AuthenticationLogin, z } from '@vben/common-ui';
 import { useAuthStore } from '#/store';

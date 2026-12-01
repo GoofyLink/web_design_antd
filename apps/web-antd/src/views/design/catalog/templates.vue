@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 模板管理：区分草稿保存、发布下架和历史修订预览。
+ */
 import { onMounted, ref } from 'vue';
 import { Page } from '@vben/common-ui';
 import {
@@ -60,6 +63,7 @@ onMounted(async () => {
       error.value = (e as Error).message;
     }
 });
+/** 读取最新模板详情后打开表单；不传 ID 时创建新草稿。 */
 async function edit(id?: string) {
   error.value = '';
   try {
@@ -71,6 +75,7 @@ async function edit(id?: string) {
     error.value = (e as Error).message;
   }
 }
+/** 新增模板或携带当前版本更新草稿，成功后关闭表单。 */
 async function save(content: TemplateContent) {
   const ok = await run(() =>
     editing.value
@@ -82,6 +87,7 @@ async function save(content: TemplateContent) {
   );
   if (ok) formOpen.value = false;
 }
+/** 确认发布、下架或删除，并提交版本以便服务端检测并发修改。 */
 function transition(row: Template, action: string) {
   Modal.confirm({
     title:
@@ -108,6 +114,7 @@ function transition(row: Template, action: string) {
       ),
   });
 }
+/** 读取模板预览接口并展示返回的草稿内容。 */
 async function showPreview(id: string) {
   try {
     const data = await requestClient.get<Template>(
@@ -118,6 +125,7 @@ async function showPreview(id: string) {
     error.value = (e as Error).message;
   }
 }
+/** 按每页十条加载指定模板的历史修订。 */
 async function history(id: string, next = 1) {
   try {
     const data = await requestClient.get<{ items: Revision[]; total: number }>(
@@ -132,6 +140,7 @@ async function history(id: string, next = 1) {
     error.value = (e as Error).message;
   }
 }
+/** 读取历史修订内容并只读预览，不覆盖当前草稿。 */
 async function revision(id: string) {
   try {
     const data = await requestClient.get<Revision>(

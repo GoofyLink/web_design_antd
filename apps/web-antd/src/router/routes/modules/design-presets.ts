@@ -1,3 +1,6 @@
+/**
+ * @file 推荐画布尺寸与编辑器能力配置菜单。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 const routes: RouteRecordRaw[] = [
   {

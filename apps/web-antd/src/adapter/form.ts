@@ -1,3 +1,6 @@
+/**
+ * @file 将 Vben 表单字段映射到 Ant Design 的模型属性与校验规则。
+ */
 import type {
   VbenFormProps as FormProps,
   VbenFormSchema as FormSchema,
@@ -9,6 +12,7 @@ import type { ComponentPropsMap, ComponentType } from './component';
 import { setupVbenForm, useVbenForm as useForm, z } from '@vben/common-ui';
 import { $t } from '@vben/locales';
 
+/** 注册表单模型属性差异及必填规则，必须在表单使用前完成。 */
 async function initSetupVbenForm() {
   setupVbenForm<ComponentType>({
     config: {
@@ -44,6 +48,7 @@ async function initSetupVbenForm() {
   });
 }
 
+/** 以当前 Ant Design 组件映射包装公共表单，保留输入与提交值类型。 */
 function useVbenForm<
   TFormValues extends FormValues = FormValues,
   TSubmitValues extends FormValues = TFormValues,
@@ -62,8 +67,10 @@ function useVbenForm<
 
 export { initSetupVbenForm, useVbenForm, z };
 
+/** 绑定当前组件属性映射的表单字段描述。 */
 export type VbenFormSchema<TValues extends FormValues = FormValues> =
   FormSchema<ComponentType, ComponentPropsMap, TValues>;
+/** 绑定当前组件映射及输入、提交值类型的表单配置。 */
 export type VbenFormProps<
   TFormValues extends FormValues = FormValues,
   TSubmitValues extends FormValues = TFormValues,

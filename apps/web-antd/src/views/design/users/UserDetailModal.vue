@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 内部用户只读详情弹窗，加载失败可重试。
+ */
 import { onMounted, shallowRef } from 'vue';
 import {
   Alert,
@@ -15,6 +18,7 @@ const emit = defineEmits<{ close: [] }>();
 const user = shallowRef<DesignUser>(),
   busy = shallowRef(false),
   error = shallowRef('');
+/** 按传入用户 ID 获取基础资料并更新加载状态。 */
 async function load() {
   busy.value = true;
   error.value = '';

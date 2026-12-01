@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 模板只读预览：临时解析图片与字体素材，卸载时释放画布和 Blob URL。
+ */
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { Alert, Modal, Spin } from 'ant-design-vue';
 import { StaticCanvas } from 'fabric';
@@ -12,6 +15,7 @@ const element = ref<HTMLCanvasElement>(),
 let canvas: StaticCanvas | undefined,
   disposed = false;
 const urls: string[] = [];
+/** 递归加载图片和字体引用；异步返回时检查预览是否已销毁。 */
 async function hydrate(node: any): Promise<void> {
   if (!node || typeof node !== 'object') return;
   if (String(node.type).toLowerCase() === 'image') {

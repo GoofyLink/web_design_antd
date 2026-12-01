@@ -1,3 +1,6 @@
+/**
+ * @file 请求配置、响应包络及拦截回调的共享类型。
+ */
 import type {
   AxiosRequestConfig,
   AxiosResponse,
@@ -5,6 +8,7 @@ import type {
   InternalAxiosRequestConfig,
 } from 'axios';
 
+/** 客户端额外约定：查询参数编码方式与响应返回层级。 */
 type ExtendOptions<T = any> = {
   /**
    * 参数序列化方式。预置的有
@@ -27,18 +31,22 @@ type ExtendOptions<T = any> = {
    */
   responseReturn?: 'body' | 'data' | 'raw';
 };
+/** 单次 Axios 请求配置与客户端扩展选项的组合。 */
 type RequestClientConfig<T = any> = AxiosRequestConfig<T> & ExtendOptions<T>;
 
+/** 包含扩展请求配置的原始 Axios 响应。 */
 type RequestResponse<T = any> = AxiosResponse<T> & {
   config: RequestClientConfig<T>;
 };
 
+/** 请求模块暴露的常用 Content-Type 字符串类型。 */
 type RequestContentType =
   | 'application/json;charset=utf-8'
   | 'application/octet-stream;charset=utf-8'
   | 'application/x-www-form-urlencoded;charset=utf-8'
   | 'multipart/form-data;charset=utf-8';
 
+/** 构造客户端时的 Axios 默认配置及扩展选项。 */
 type RequestClientOptions = CreateAxiosDefaults & ExtendOptions;
 
 /**
@@ -49,6 +57,7 @@ interface SseRequestOptions extends RequestInit {
   onEnd?: () => void;
 }
 
+/** 请求成功与失败拦截回调契约。 */
 interface RequestInterceptorConfig {
   fulfilled?: (
     config: ExtendOptions & InternalAxiosRequestConfig,
@@ -58,6 +67,7 @@ interface RequestInterceptorConfig {
   rejected?: (error: any) => any;
 }
 
+/** 响应成功与失败拦截回调契约。 */
 interface ResponseInterceptorConfig<T = any> {
   fulfilled?: (
     response: RequestResponse<T>,
@@ -65,8 +75,10 @@ interface ResponseInterceptorConfig<T = any> {
   rejected?: (error: any) => any;
 }
 
+/** 接收已解析提示文本与原始错误的通知回调。 */
 type MakeErrorMessageFn = (message: string, error: any) => void;
 
+/** 默认业务响应包络，code 为零表示成功。 */
 interface HttpResponse<T = any> {
   /**
    * 0 表示成功 其他表示失败

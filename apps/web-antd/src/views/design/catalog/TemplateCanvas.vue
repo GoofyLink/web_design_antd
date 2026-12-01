@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file Fabric 模板草稿编辑器：解析素材引用，编辑图层后向父表单回传文档。
+ */
 import {
   computed,
   nextTick,
@@ -33,6 +36,7 @@ FabricObject.customProperties = [
     'editorLocked',
   ]),
 ];
+/** 携带持久化素材引用的 Fabric 对象；Blob URL 仅用于当前预览。 */
 type ObjectWithAssets = FabricObject & {
   assetId?: string;
   fontAssetId?: string;
@@ -63,6 +67,7 @@ let canvas: Canvas | undefined,
 const urls: string[] = [],
   assetCache = new Map<string, string>(),
   loadedFonts = new Map<string, string>();
+/** 凭素材 ID 获取受控访问地址并缓存 Blob URL；卸载后不创建新 URL。 */
 async function assetURL(id: string) {
   if (assetCache.has(id)) return assetCache.get(id)!;
   const { url } = await requestClient.post<{ url: string }>(
@@ -78,6 +83,7 @@ async function assetURL(id: string) {
   assetCache.set(id, local);
   return local;
 }
+/** 加载素材字体并注册到 document.fonts，重复 ID 复用已加载字体名。 */
 async function font(id: string) {
   if (loadedFonts.has(id)) return loadedFonts.get(id)!;
   if (!/^\d+$/.test(id)) throw new Error('字体编号无效');
@@ -88,6 +94,7 @@ async function font(id: string) {
   loadedFonts.set(id, family);
   return family;
 }
+/** 递归把素材引用解析为浏览器可绘制的图片地址和字体。 */
 async function hydrate(node: any): Promise<void> {
   if (!node || typeof node !== 'object') return;
   if (String(node.type).toLowerCase() === 'image')
@@ -99,6 +106,7 @@ async function hydrate(node: any): Promise<void> {
       .map(hydrate),
   );
 }
+/** 同步当前单选对象属性及倒序图层列表；多选时不显示单对象属性。 */
 function sync() {
   const obj = canvas?.getActiveObject() as ObjectWithAssets | undefined;
   selection.value = obj && !obj.isType('ActiveSelection') ? obj : undefined;
@@ -127,6 +135,7 @@ function sync() {
     }))
     .reverse();
 }
+/** 将面板坐标、角度和文字属性写入选中对象，再更新命中边界。 */
 function change() {
   if (!selection.value || busy.value) return;
   selection.value.set({ left: x.value, top: y.value, angle: angle.value });
@@ -140,6 +149,7 @@ function change() {
   canvas?.requestRenderAll();
   sync();
 }
+/** 追加默认文字或矩形图层并选中，坐标使用文档像素。 */
 function add(type: 'text' | 'rect') {
   if (!canvas || busy.value) return;
   const obj =
@@ -164,6 +174,7 @@ function add(type: 'text' | 'rect') {
   canvas.requestRenderAll();
   sync();
 }
+/** 按底层对象索引选中图层，与倒序展示的列表区分。 */
 function select(index: number) {
   const obj = canvas?.getObjects()[index];
   if (obj) {
@@ -172,6 +183,7 @@ function select(index: number) {
     sync();
   }
 }
+/** 删除当前选中的对象并清空选择。 */
 function remove() {
   if (!canvas || busy.value) return;
   canvas.remove(...canvas.getActiveObjects());
@@ -179,6 +191,7 @@ function remove() {
   canvas.requestRenderAll();
   sync();
 }
+/** 把当前对象向前或向后移动一层，保留其余图层顺序。 */
 function order(up: boolean) {
   if (!canvas || !selection.value || busy.value) return;
   if (up) canvas.bringObjectForward(selection.value);
@@ -186,6 +199,7 @@ function order(up: boolean) {
   canvas.requestRenderAll();
   sync();
 }
+/** 分页查询公共素材，可重置到第一页；查询期间忽略重复调用。 */
 async function loadResources(reset = false) {
   if (resourceBusy.value) return;
   if (reset) page.value = 1;
@@ -213,6 +227,7 @@ async function loadResources(reset = false) {
     resourceBusy.value = false;
   }
 }
+/** 插入所选图片或为文字应用素材字体，并保留素材 ID 供持久化。 */
 async function insertResource() {
   if (!canvas || !resourceId.value || busy.value) return;
   if (kind.value === 'font' && !(selection.value instanceof Textbox)) {
@@ -251,6 +266,7 @@ async function insertResource() {
     busy.value = false;
   }
 }
+/** 将文字切回 Arial，同时删除素材字体引用。 */
 function systemFont() {
   if (!(selection.value instanceof Textbox) || busy.value) return;
   delete (selection.value as ObjectWithAssets).fontAssetId;
@@ -260,9 +276,11 @@ function systemFont() {
   canvas?.requestRenderAll();
   sync();
 }
+/** 将图片地址恢复为 asset: 引用后回传文档，不直接保存到服务器。 */
 function apply() {
   if (!canvas || busy.value || !ready.value) return;
   const document = canvas.toObject();
+  /** 递归还原图片的稳定素材引用，避免将临时 Blob URL 写入模板。 */
   function canonical(node: any) {
     if (!node || typeof node !== 'object') return;
     if (String(node.type).toLowerCase() === 'image')
@@ -315,6 +333,7 @@ onMounted(async () => {
   }
   void loadResources();
 });
+/** 更新画布背景并重绘，不改变图层内容。 */
 function setBackground() {
   if (canvas && !busy.value) {
     canvas.backgroundColor = background.value;

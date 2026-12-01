@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 服务配置表单：密钥不回显，关闭时清除新输入的密钥。
+ */
 import { computed, ref, watch } from 'vue';
 import {
   Alert,
@@ -70,6 +73,7 @@ watch(
     }
   },
 );
+/** 通过 Ant Design 表单校验后回传配置副本，不直接请求厂商服务。 */
 async function submit() {
   try {
     await formRef.value?.validate();
@@ -78,6 +82,7 @@ async function submit() {
     /* validation shown by Form */
   }
 }
+/** 限制为不含凭据、查询参数与片段的 HTTPS 地址；不等于网络可达性或服务端安全校验。 */
 async function validateEndpoint(_rule: unknown, value: string) {
   try {
     const url = new URL(value);

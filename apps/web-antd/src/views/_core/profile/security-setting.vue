@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 上游安全设置展示示例，绑定信息为固定文案而非账号安全状态。
+ */
 import { computed } from 'vue';
 
 import { ProfileSecuritySetting } from '@vben/common-ui';

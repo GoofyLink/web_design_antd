@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 内部前台账户创建弹窗，通过父页面传入的 create 方法提交。
+ */
 import { reactive, ref } from 'vue';
 import {
   Alert,
@@ -21,11 +24,13 @@ const open = ref(false),
   saving = ref(false),
   formError = ref('');
 const form = reactive({ username: '', nickname: '', password: '' });
+/** 清空上次账号、密码及错误后打开新增窗口。 */
 function showCreate() {
   Object.assign(form, { username: '', nickname: '', password: '' });
   formError.value = '';
   open.value = true;
 }
+/** 按 UTF-8 字节校验密码，防止重复提交；成功后清除密码并关闭。 */
 async function submit() {
   if (saving.value) return;
   if (

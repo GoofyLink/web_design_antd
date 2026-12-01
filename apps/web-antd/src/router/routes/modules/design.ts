@@ -1,3 +1,6 @@
+/**
+ * @file 接口文档内嵌页，支持环境变量指定地址并提供开发与生产默认值。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 
 import { IFrameView } from '#/layouts';

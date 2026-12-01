@@ -1,3 +1,6 @@
+/**
+ * @file 上游仪表盘示例路由，当前业务路由聚合未加载此模块。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 
 import { $t } from '#/locales';

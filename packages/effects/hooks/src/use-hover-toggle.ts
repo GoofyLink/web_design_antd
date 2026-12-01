@@ -1,3 +1,6 @@
+/**
+ * @file 合并多个元素的悬停状态，分别延迟进入和离开并在作用域销毁时清理。
+ */
 import type { Arrayable, MaybeElementRef } from '@vueuse/core';
 
 import type { Ref } from 'vue';
@@ -8,6 +11,7 @@ import { isFunction } from '@vben/utils';
 
 import { tryOnScopeDispose, useElementHover } from '@vueuse/core';
 
+/** 进入和离开延迟配置，时间单位为毫秒，支持动态取值。 */
 interface HoverDelayOptions {
   /** 鼠标进入延迟时间 */
   enterDelay?: (() => number) | number;
@@ -91,6 +95,7 @@ export function useHoverToggle(
 
   const isOutsideAll = computed(() => isHovers.value.every((v) => !v.value));
 
+  /** 取消尚未触发的进入与离开定时器。 */
   function clearTimers() {
     if (enterTimer.value) {
       clearTimeout(enterTimer.value);
@@ -102,6 +107,7 @@ export function useHoverToggle(
     }
   }
 
+  /** 取消旧定时器后按对应延迟更新悬停状态。 */
   function setValueDelay(val: boolean) {
     clearTimers();
 

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 复用审计日志与导出事件列表，根据 audit 选择接口、权限和列。
+ */
 import { computed } from 'vue';
 import { Page } from '@vben/common-ui';
 import { Alert, Button, Card, Select, Space, Table, Tag } from 'ant-design-vue';

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 后台管理员管理：创建账号、分配角色及启停账户，与前台用户分开维护。
+ */
 import { onMounted, ref } from 'vue';
 import { Page } from '@vben/common-ui';
 import {
@@ -20,6 +23,7 @@ import {
 } from 'ant-design-vue';
 import { requestClient } from '#/api/request';
 import { useDesignList } from '../useDesignList';
+/** 管理员基础资料及已分配角色 ID，密码不在读模型中返回。 */
 interface Admin {
   id: string;
   username: string;
@@ -60,6 +64,7 @@ onMounted(async () => {
       error.value = (e as Error).message;
     }
 });
+/** 读取管理员最新角色后打开表单，密码始终初始化为空。 */
 async function edit(id?: string) {
   error.value = '';
   try {
@@ -76,6 +81,7 @@ async function edit(id?: string) {
     error.value = (e as Error).message;
   }
 }
+/** 读取管理员详情供只读弹窗展示。 */
 async function show(id: string) {
   try {
     detail.value = await requestClient.get('/admins/' + id);
@@ -83,6 +89,7 @@ async function show(id: string) {
     error.value = (e as Error).message;
   }
 }
+/** 创建时校验账号和密码字节数；编辑时仅更新角色集合。 */
 async function save() {
   if (form.value.roleIds.length < 1 || form.value.roleIds.length > 20) {
     error.value = '请为管理员选择 1–20 个角色';
@@ -111,6 +118,7 @@ async function save() {
     open.value = false;
   }
 }
+/** 确认启停管理员；会话撤销和最后一个超级管理员保护由后端执行。 */
 function status(row: Admin) {
   Modal.confirm({
     title:

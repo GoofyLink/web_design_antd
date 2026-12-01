@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 后台任务监控：查询详情与执行记录，受权限约束地取消或重试。
+ */
 import { ref } from 'vue';
 import { Page } from '@vben/common-ui';
 import {
@@ -15,6 +18,7 @@ import {
 } from 'ant-design-vue';
 import { requestClient } from '#/api/request';
 import { useDesignList } from '../useDesignList';
+/** 任务摘要，区分额度单位 units、执行次数与已完成条目数。 */
 interface Job {
   id: string;
   ownerId: string;
@@ -44,6 +48,7 @@ const {
   access,
 } = useDesignList<Job>('/jobs', 'job:read');
 const detail = ref<Job>();
+/** 单次任务执行记录，未结束时 finishedAt 可以为空。 */
 interface Attempt {
   attempt: number;
   status: string;
@@ -77,6 +82,7 @@ const columns = [
   { title: '创建时间', dataIndex: 'createdAt' },
   { title: '操作', key: 'actions', width: 210 },
 ];
+/** 并行读取任务与执行历史，全部成功后更新详情弹窗。 */
 async function inspect(id: string) {
   if (inspecting.value) return;
   inspecting.value = true;
@@ -94,6 +100,7 @@ async function inspect(id: string) {
     inspecting.value = false;
   }
 }
+/** 确认取消或重试任务；AI 图片任务不在此入口重试。 */
 function act(id: string, action: 'cancel' | 'retry') {
   const job = rows.value.find((item) => item.id === id);
   if (!job) return;
@@ -108,6 +115,7 @@ function act(id: string, action: 'cancel' | 'retry') {
       action === 'retry'
         ? '重试会重新预留用户额度，并使用已配置的渲染服务。'
         : '任务将停止，未消耗的预留额度会释放。',
+    /** 提交任务操作，失败时抛出错误让确认框保留失败状态。 */
     async onOk() {
       const ok = await run(() =>
         requestClient.post('/jobs/' + job.id + '/' + action),

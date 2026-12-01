@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 角色与权限码分配，支持本地名称筛选及角色增删改。
+ */
 import { computed, onMounted, ref } from 'vue';
 import { Page } from '@vben/common-ui';
 import {
@@ -17,6 +20,7 @@ import {
 } from 'ant-design-vue';
 import { requestClient } from '#/api/request';
 import { useDesignList } from '../useDesignList';
+/** 角色代码、名称及授权的权限码集合。 */
 interface Role {
   id: string;
   code: string;
@@ -53,6 +57,7 @@ onMounted(async () => {
       error.value = (e as Error).message;
     }
 });
+/** 复制角色及权限集合到本地表单，避免直接修改列表对象。 */
 function edit(role?: Role) {
   id.value = role?.id || '';
   form.value = {
@@ -62,6 +67,7 @@ function edit(role?: Role) {
   };
   open.value = true;
 }
+/** 校验角色代码和名称后创建或更新角色。 */
 async function save() {
   if (
     !/^[a-zA-Z0-9_]{3,32}$/.test(form.value.code) ||
@@ -79,6 +85,7 @@ async function save() {
   )
     open.value = false;
 }
+/** 确认删除角色；服务端拒绝删除仍被管理员使用的角色。 */
 function remove(role: Role) {
   Modal.confirm({
     title: '删除角色“' + role.name + '”？',

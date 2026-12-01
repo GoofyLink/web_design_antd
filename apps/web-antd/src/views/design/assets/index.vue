@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 公共素材管理：上传授权说明、查看引用及预览，确认后请求启停或删除。
+ */
 import { onBeforeUnmount, ref, watch } from 'vue';
 import { Page } from '@vben/common-ui';
 import {
@@ -17,6 +20,7 @@ import {
 } from 'ant-design-vue';
 import { requestClient } from '#/api/request';
 import { useDesignList } from '../useDesignList';
+/** 素材元数据；size 为字节，width/height 为像素，字体可带 fontFamily。 */
 interface Asset {
   id: string;
   name: string;
@@ -59,9 +63,11 @@ const columns = [
   { title: '授权说明', dataIndex: 'license', ellipsis: true },
   { title: '操作', key: 'actions', width: 260 },
 ];
+/** 记录文件选择器中的第一个文件，上传由独立按钮触发。 */
 function choose(e: Event) {
   file.value = (e.target as HTMLInputElement).files?.[0];
 }
+/** 检查授权说明和 20 MiB 上限后上传；成功才清空本地表单。 */
 async function upload() {
   if (!file.value || !license.value.trim()) {
     error.value = '请选择文件并填写授权说明';
@@ -87,6 +93,7 @@ async function upload() {
     license.value = '';
   }
 }
+/** 读取素材详情；图片通过访问票据加载为临时 Blob URL。 */
 async function show(id: string) {
   error.value = '';
   try {
@@ -105,6 +112,7 @@ async function show(id: string) {
     error.value = (e as Error).message;
   }
 }
+/** 读取素材引用关系，供管理员判断下线或删除影响。 */
 async function refs(id: string) {
   error.value = '';
   try {
@@ -113,6 +121,7 @@ async function refs(id: string) {
     error.value = (e as Error).message;
   }
 }
+/** 确认素材状态变更或删除，引用保护由服务端判定。 */
 function change(row: Asset, action: string) {
   Modal.confirm({
     title:

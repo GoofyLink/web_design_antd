@@ -1,6 +1,10 @@
+/**
+ * @file 维护编辑器能力配置、保存快照和版本，供前台读取。
+ */
 import { computed, onMounted, ref } from 'vue';
 import { useAccessStore } from '@vben/stores';
 import { requestClient } from '#/api/request';
+/** 滤镜与布局禁用名单及 AI 画布建议文案；建议本身不触发生图。 */
 export interface EditorSettings {
   version: number;
   disabledFilters: string[];
@@ -27,6 +31,7 @@ export function useEditorSettings() {
   const dirty = computed(
     () => !!data.value.version && JSON.stringify(data.value) !== saved.value,
   );
+  /** 刷新权限码及编辑器配置，并把结果记录为未修改快照。 */
   async function load() {
     if (busy.value) return;
     busy.value = true;
@@ -41,6 +46,7 @@ export function useEditorSettings() {
       busy.value = false;
     }
   }
+  /** 携带版本保存配置；成功才替换快照，冲突或失败保留本地修改。 */
   async function save() {
     if (busy.value || !canWrite.value || !data.value.version) return;
     busy.value = true;

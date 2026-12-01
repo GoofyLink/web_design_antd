@@ -1,3 +1,6 @@
+/**
+ * @file Axios 请求门面，组合拦截器、文件传输和流式读取。
+ */
 import type { AxiosInstance, AxiosResponse } from 'axios';
 
 import type { RequestClientConfig, RequestClientOptions } from './types';
@@ -12,6 +15,7 @@ import { InterceptorManager } from './modules/interceptor';
 import { SSE } from './modules/sse';
 import { FileUploader } from './modules/uploader';
 
+/** 将预设的数组查询参数编码方式转换为序列化器，保留调用方自定义实现。 */
 function getParamsSerializer(
   paramsSerializer: RequestClientOptions['paramsSerializer'],
 ) {
@@ -36,6 +40,7 @@ function getParamsSerializer(
   return paramsSerializer;
 }
 
+/** 共享 HTTP 客户端及刷新队列；业务成功规则由安装的拦截器决定。 */
 class RequestClient {
   public addRequestInterceptor: InterceptorManager['addRequestInterceptor'];
 

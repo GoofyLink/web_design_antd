@@ -1,3 +1,6 @@
+/**
+ * @file 把标签页操作绑定到当前路由，实际关闭、缓存及固定规则由 tabbar store 执行。
+ */
 import type { ComputedRef } from 'vue';
 import type { RouteLocationNormalized } from 'vue-router';
 
@@ -5,6 +8,7 @@ import { useRoute, useRouter } from 'vue-router';
 
 import { getTabKey, useTabbarStore } from '@vben/stores';
 
+/** 带可选显式 key 的路由，用于区分相同路径的多个页签。 */
 type TabIdentity = RouteLocationNormalized & { key?: string };
 
 /**
@@ -14,6 +18,7 @@ function getTabIdentityKey(tab: TabIdentity): string {
   return tab.key ?? getTabKey(tab);
 }
 
+/** 提供默认作用于当前页签的操作和禁用状态判断。 */
 export function useTabs() {
   const router = useRouter();
   const route = useRoute();
@@ -59,6 +64,7 @@ export function useTabs() {
     await tabbarStore.openTabInNewWindow(tab || route, router);
   }
 
+  /** 按完整页签 key 关闭目标，并由 store 处理活动页回退。 */
   async function closeTabByKey(key: string) {
     await tabbarStore.closeTabByKey(key, router);
   }
@@ -85,6 +91,7 @@ export function useTabs() {
     await tabbarStore.setTabTitle(route, title);
   }
 
+  /** 触发标题更新时间并清除当前页签的自定义标题。 */
   async function resetTabTitle() {
     tabbarStore.setUpdateTime();
     await tabbarStore.resetTabTitle(route);

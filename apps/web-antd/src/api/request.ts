@@ -1,4 +1,7 @@
 /**
+ * @file 管理员 API 客户端，使用 code=0 的业务响应并统一处理令牌刷新及错误提示。
+ */
+/**
  * 管理端请求边界：附加身份令牌、解包业务响应、刷新会话并统一提示错误。
  * 管理权限仍由后端逐接口校验，不由此客户端决定。
  */
@@ -23,6 +26,7 @@ import { refreshTokenApi } from './core';
 
 const { apiURL } = useAppConfig(import.meta.env, import.meta.env.PROD);
 
+/** 创建带身份、语言和响应拦截器的客户端；基础客户端另行保留原始响应。 */
 function createRequestClient(baseURL: string, options?: RequestClientOptions) {
   const client = new RequestClient({
     ...options,
@@ -58,6 +62,7 @@ function createRequestClient(baseURL: string, options?: RequestClientOptions) {
     return newToken;
   }
 
+  /** 将已有令牌转换为 Bearer 请求头，缺少令牌时返回 null。 */
   function formatToken(token: null | string) {
     return token ? `Bearer ${token}` : null;
   }

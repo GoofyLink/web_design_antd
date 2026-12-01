@@ -1,9 +1,13 @@
+/**
+ * @file 覆盖当前后台的默认首页、权限模式和会话刷新配置，并定义扩展偏好。
+ */
 import {
   appCopyrightPreferences,
   defineOverridesPreferences,
   definePreferencesExtension,
 } from '@vben/preferences';
 
+/** 应用扩展偏好的类型契约，不代表对应业务能力已经接入。 */
 interface WebAntdPreferencesExtension {
   defaultTableSize: number;
   enableFormFullscreen: boolean;

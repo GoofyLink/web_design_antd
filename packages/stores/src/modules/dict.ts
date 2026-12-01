@@ -1,3 +1,6 @@
+/**
+ * @file 字典数据加载与缓存，允许注入获取数据的处理器。
+ */
 import { ref } from 'vue';
 
 import { acceptHMRUpdate, defineStore } from 'pinia';

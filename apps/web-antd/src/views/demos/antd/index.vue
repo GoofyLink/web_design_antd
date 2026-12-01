@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * @file Ant Design 按钮、消息和通知的组件用法演示。
+ */
 import { Page } from '@vben/common-ui';
 
 import { Button, Card, message, notification, Space } from 'ant-design-vue';

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 内部任务总额度管理；最低额度不得低于已预留与已消耗之和。
+ */
 import { computed, onMounted, shallowRef } from 'vue';
 import { useAccessStore } from '@vben/stores';
 import {
@@ -15,6 +18,7 @@ import { requestClient } from '#/api/request';
 import type { DesignUser } from './useDesignUsers';
 const props = defineProps<{ user: DesignUser }>();
 const emit = defineEmits<{ close: [] }>();
+/** 任务额度单位统计，区分总额度、预留、消耗及当前可用额度。 */
 interface Quota {
   limitUnits: number;
   reservedUnits: number;
@@ -32,6 +36,7 @@ const loading = shallowRef(false),
 const minimum = computed(
   () => (quota.value?.reservedUnits || 0) + (quota.value?.consumedUnits || 0),
 );
+/** 读取用户额度，并用服务端总额度初始化编辑值。 */
 async function load() {
   loading.value = true;
   error.value = '';
@@ -46,6 +51,7 @@ async function load() {
     loading.value = false;
   }
 }
+/** 校验整数范围和额度下限，保存后重新获取额度以显示最新统计。 */
 async function save() {
   if (!quota.value || !canWrite.value || saving.value || loading.value) return;
   error.value = '';

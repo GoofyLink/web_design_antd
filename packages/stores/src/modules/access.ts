@@ -1,11 +1,16 @@
+/**
+ * @file 共享令牌、权限码、动态菜单与锁屏状态；仅声明的 pick 字段持久化。
+ */
 import type { RouteRecordRaw } from 'vue-router';
 
 import type { MenuRecordRaw } from '@vben-core/typings';
 
 import { acceptHMRUpdate, defineStore } from 'pinia';
 
+/** 本地令牌值，null 表示未持有令牌。 */
 type AccessToken = null | string;
 
+/** 访问控制状态，动态菜单与路由每次会话重新生成。 */
 interface AccessState {
   /**
    * 权限码
@@ -50,6 +55,7 @@ interface AccessState {
  */
 export const useAccessStore = defineStore('core-access', {
   actions: {
+    /** 递归查找与路径完全匹配的可访问菜单。 */
     getMenuByPath(path: string) {
       function findMenu(
         menus: MenuRecordRaw[],
@@ -70,6 +76,7 @@ export const useAccessStore = defineStore('core-access', {
       }
       return findMenu(this.accessMenus, path);
     },
+    /** 进入本地锁屏并记录锁屏口令，不撤销服务端登录会话。 */
     lockScreen(password: string) {
       this.isLockScreen = true;
       this.lockScreenPassword = password;
@@ -95,6 +102,7 @@ export const useAccessStore = defineStore('core-access', {
     setRefreshToken(token: AccessToken) {
       this.refreshToken = token;
     },
+    /** 解除本地锁屏并清除锁屏口令。 */
     unlockScreen() {
       this.isLockScreen = false;
       this.lockScreenPassword = undefined;

@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * @file 登录区域布局，展示应用品牌与国际化说明。
+ */
 import { computed } from 'vue';
 
 import { AuthPageLayout } from '@vben/layouts';

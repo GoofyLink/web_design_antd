@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 运营专题表单：选择已发布模板、排列展示顺序并配置有效时间。
+ */
 import { onMounted, ref } from 'vue';
 import {
   Alert,
@@ -13,6 +16,7 @@ import {
   Space,
 } from 'ant-design-vue';
 import { requestClient } from '#/api/request';
+/** 专题配置及版本；模板列表可在详情中返回。 */
 export interface Topic {
   id: string;
   title: string;
@@ -30,6 +34,7 @@ const emit = defineEmits<{
   save: [data: Record<string, unknown>];
   close: [];
 }>();
+/** 将时间转换为本地 datetime-local 输入值，提交时再转回 UTC ISO 字符串。 */
 function localTime(value: string) {
   const date = new Date(value);
   return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
@@ -59,6 +64,7 @@ const selected = ref(
   loading = ref(false),
   localError = ref(''),
   pick = ref<string>();
+/** 分页查询已发布模板，展示标题优先使用发布快照。 */
 async function search(reset = false) {
   if (reset) page.value = 1;
   loading.value = true;
@@ -89,6 +95,7 @@ async function search(reset = false) {
     loading.value = false;
   }
 }
+/** 加入所选模板并去重，最多允许一百个模板。 */
 function add() {
   const item = options.value.find((t) => t.id === pick.value);
   if (
@@ -99,12 +106,14 @@ function add() {
     selected.value.push(item);
   pick.value = undefined;
 }
+/** 按相对位移调整专题模板顺序，越界时保持原状。 */
 function move(index: number, delta: number) {
   const next = index + delta;
   if (next < 0 || next >= selected.value.length) return;
   const [item] = selected.value.splice(index, 1);
   if (item) selected.value.splice(next, 0, item);
 }
+/** 校验有效时间范围，并回传有序模板 ID 与当前版本。 */
 function save() {
   localError.value = '';
   if (!form.value.title.trim()) {

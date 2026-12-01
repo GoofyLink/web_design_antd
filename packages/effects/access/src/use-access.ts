@@ -1,8 +1,12 @@
+/**
+ * @file 根据共享 store 提供角色和权限码匹配，以及权限模式切换。
+ */
 import { computed } from 'vue';
 
 import { preferences, updatePreferences } from '@vben/preferences';
 import { useAccessStore, useUserStore } from '@vben/stores';
 
+/** 提供权限交集判断；传入任一角色或权限码命中即可通过。 */
 function useAccess() {
   const accessStore = useAccessStore();
   const userStore = useUserStore();
@@ -33,6 +37,7 @@ function useAccess() {
     return intersection.length > 0;
   }
 
+  /** 在前端和后端权限模式间切换偏好，不在此处重建路由。 */
   async function toggleAccessMode() {
     updatePreferences({
       app: {

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 上游个人资料表单示例，读取用户信息但角色选项为演示数据。
+ */
 import type { BasicOption } from '@vben/types';
 
 import type { VbenFormSchema } from '#/adapter/form';

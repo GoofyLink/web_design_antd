@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 专题列表、详情和版本化更新；发布状态在专题表单中维护。
+ */
 import { ref } from 'vue';
 import { Page } from '@vben/common-ui';
 import { Alert, Button, Card, Modal, Space, Table, Tag } from 'ant-design-vue';
@@ -24,6 +27,7 @@ const labels: Record<string, string> = {
   published: '已上线',
   offline: '已下线',
 };
+/** 读取专题详情后编辑；不传 ID 时打开新增表单。 */
 async function edit(id?: string) {
   error.value = '';
   try {
@@ -33,6 +37,7 @@ async function edit(id?: string) {
     error.value = (e as Error).message;
   }
 }
+/** 加载专题详情供只读展示。 */
 async function show(id: string) {
   try {
     detail.value = await requestClient.get('/topics/' + id);
@@ -40,6 +45,7 @@ async function show(id: string) {
     error.value = (e as Error).message;
   }
 }
+/** 创建或更新专题，提交成功后关闭表单并刷新列表。 */
 async function save(data: Record<string, unknown>) {
   if (
     await run(() =>
@@ -50,6 +56,7 @@ async function save(data: Record<string, unknown>) {
   )
     open.value = false;
 }
+/** 确认后携带版本删除专题，已上线专题的删除限制由服务端判断。 */
 function remove(row: Topic) {
   Modal.confirm({
     title: '删除专题“' + row.title + '”？',

@@ -1,4 +1,7 @@
 <script lang="ts" setup>
+/**
+ * @file 上游工作台演示：项目、快捷入口、待办及动态采用示例数据。
+ */
 import type {
   WorkbenchProjectItem,
   WorkbenchQuickNavItem,
@@ -218,6 +221,7 @@ const router = useRouter();
 
 // 这是一个示例方法，实际项目中需要根据实际情况进行调整
 // This is a sample method, adjust according to the actual project requirements
+/** 演示入口按 http 外链或斜杠开头的内部路径跳转，其他值记录警告。 */
 function navTo(nav: WorkbenchProjectItem | WorkbenchQuickNavItem) {
   if (nav.url?.startsWith('http')) {
     openWindow(nav.url);

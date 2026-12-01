@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 图片或渲染服务配置列表，通过 kind 复用配置表单与保存流程。
+ */
 import { Page } from '@vben/common-ui';
 import { Alert, Button, Card, Space, Table, Tag } from 'ant-design-vue';
 import ProviderModal from './ProviderModal.vue';

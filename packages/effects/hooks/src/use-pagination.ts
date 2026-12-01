@@ -1,3 +1,6 @@
+/**
+ * @file 内存数组分页状态，不负责服务端分页请求。
+ */
 import type { Ref } from 'vue';
 
 import { computed, ref, unref, watch } from 'vue';
@@ -22,6 +25,7 @@ function pagination<T = any>(list: T[], pageNo: number, pageSize: number): T[] {
   return ret;
 }
 
+/** 维护一基页码与每页数量；可选择总数变化时回到第一页。 */
 export function usePagination<T = any>(
   list: Ref<T[]>,
   pageSize: number,
@@ -48,6 +52,7 @@ export function usePagination<T = any>(
     });
   }
 
+  /** 校验目标页码范围；空列表仍允许停留在第一页。 */
   function setCurrentPage(page: number) {
     if (page === 1 && unref(totalPages) === 0) {
       currentPage.value = 1;
@@ -59,6 +64,7 @@ export function usePagination<T = any>(
     }
   }
 
+  /** 校验正数页大小并重置到第一页。 */
   function setPageSize(pageSize: number) {
     if (pageSize < 1) {
       throw new Error('Page size must be positive');

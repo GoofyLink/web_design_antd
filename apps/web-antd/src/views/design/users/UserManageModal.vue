@@ -1,4 +1,7 @@
 <script setup lang="ts">
+/**
+ * @file 内部用户资料修改及密码重置表单，两种模式调用独立操作。
+ */
 import { reactive, shallowRef } from 'vue';
 import {
   Alert,
@@ -28,6 +31,7 @@ const form = reactive({
   password: '',
   confirm: '',
 });
+/** 按模式校验资料或密码，提交成功后清除密码并通知父页面关闭。 */
 async function submit() {
   if (saving.value) return;
   error.value = '';

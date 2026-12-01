@@ -1,3 +1,6 @@
+/**
+ * @file 管理登录加载状态、用户资料与退出流程；共享令牌和权限保存在公共 store。
+ */
 import type { Recordable, UserInfo } from '@vben/types';
 
 import { ref } from 'vue';
@@ -77,6 +80,7 @@ export const useAuthStore = defineStore('auth', () => {
     };
   }
 
+  /** 尝试退出服务端会话，无论请求是否成功都清理本地 store 并跳转登录页。 */
   async function logout(redirect: boolean = true) {
     try {
       await logoutApi();
@@ -104,12 +108,14 @@ export const useAuthStore = defineStore('auth', () => {
     });
   }
 
+  /** 读取当前管理员资料并同步用户 store。 */
   async function fetchUserInfo() {
     const userInfo = await getUserInfoApi();
     userStore.setUserInfo(userInfo);
     return userInfo;
   }
 
+  /** 重置本 store 的登录加载状态，令牌等由对应共享 store 重置。 */
   function $reset() {
     loginLoading.value = false;
   }
