@@ -27,6 +27,7 @@ interface MountOptions {
  * 挂载一个受控的 Drawer 组件，用于验证鼠标点击与键盘交互后的关闭行为和事件副作用。
  */
 async function mountDrawer(options: MountOptions = {}) {
+  const addListener = vi.spyOn(document, 'addEventListener');
   const mainContent = document.createElement('main');
   mainContent.id = ELEMENT_ID_MAIN_CONTENT;
   mainContent.innerHTML = '<div><div></div></div>';
@@ -58,8 +59,10 @@ async function mountDrawer(options: MountOptions = {}) {
   await nextTick();
   await nextTick();
   // reka-ui 在 setTimeout(0) 之后才把 document 级的 pointerdown 监听挂上，
-  // 等待一个宏任务，确保遮罩交互在监听器就绪后触发。
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  // 等待监听器注册完成，确保遮罩交互在监听器就绪后触发。
+  await expect
+    .poll(() => addListener.mock.calls.some(([type]) => type === 'pointerdown'))
+    .toBe(true);
 
   if (!capturedApi) {
     throw new Error('drawer api was not captured');
