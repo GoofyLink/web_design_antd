@@ -42,7 +42,7 @@
     }
   },
   "dependencies": {
-    "@iconify/json": "^2.2.546"
+    "@iconify/json": "^2.2.564"
   },
   "devDependencies": {
     "@vben/tailwind-config": "5.8.0"
