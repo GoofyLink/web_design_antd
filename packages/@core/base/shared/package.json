@@ -95,7 +95,7 @@
     "es-toolkit": "^1.51.0",
     "lodash.clonedeep": "^4.5.0",
     "nprogress": "^0.2.0",
-    "tailwind-merge": "^3.7.0",
+    "tailwind-merge": "^3.7.2",
     "theme-colors": "^0.1.0"
   },
   "devDependencies": {
