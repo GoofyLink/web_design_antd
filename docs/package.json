@@ -16,7 +16,7 @@
     }
   },
   "dependencies": {
-    "@lucide/vue": "^1.60.0",
+    "@lucide/vue": "^1.87.0",
     "@vben-core/shadcn-ui": "5.8.0",
     "@vben/common-ui": "5.8.0",
     "@vben/locales": "5.8.0",
@@ -24,7 +24,7 @@
     "@vben/styles": "5.8.0",
     "antdv-next": "^1.4.5",
     "medium-zoom": "^1.1.0",
-    "reka-ui": "^2.10.4",
+    "reka-ui": "^2.12.0",
     "vitepress-plugin-group-icons": "^1.7.5"
   },
   "devDependencies": {
@@ -34,6 +34,6 @@
     "@vben/vite-config": "5.8.0",
     "@vite-pwa/vitepress": "^1.1.0",
     "vitepress": "^2.0.0-alpha.18",
-    "vue": "3.5.41"
+    "vue": "3.5.47"
   }
 }
