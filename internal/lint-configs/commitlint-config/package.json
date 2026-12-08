@@ -24,11 +24,11 @@
     }
   },
   "dependencies": {
-    "@commitlint/cli": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.4",
     "@vben/node-utils": "5.8.0",
     "commitlint-plugin-function-rules": "^5.0.1",
-    "cz-git": "^1.14.0",
-    "czg": "^1.14.0"
+    "cz-git": "^1.14.1",
+    "czg": "^1.14.1"
   }
 }

@@ -30,7 +30,7 @@
     "#/*": "./src/*"
   },
   "dependencies": {
-    "@tanstack/vue-query": "^5.104.5",
+    "@tanstack/vue-query": "^5.108.5",
     "@vben-core/design": "5.8.0",
     "@vben-core/menu-ui": "5.8.0",
     "@vben-core/typings": "5.8.0",
@@ -53,12 +53,12 @@
     "dayjs": "^1.11.21",
     "json-bigint": "^1.0.0",
     "pinia": "^4.0.2",
-    "vue": "3.5.41",
-    "vue-router": "^5.2.0",
-    "vxe-pc-ui": "^4.20.33"
+    "vue": "3.5.47",
+    "vue-router": "^5.6.1",
+    "vxe-pc-ui": "^4.21.17"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
+    "@playwright/test": "^1.65.2",
     "@types/json-bigint": "^1.0.4"
   }
 }
