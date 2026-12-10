@@ -42,10 +42,10 @@
     "@vben/types": "5.8.0",
     "@vben/utils": "5.8.0",
     "@vueuse/core": "^15.0.0",
-    "antdv-next": "^1.4.5",
+    "antdv-next": "^1.8.4",
     "dayjs": "^1.11.21",
     "pinia": "^4.0.2",
-    "vue": "3.5.41",
-    "vue-router": "^5.2.0"
+    "vue": "3.5.47",
+    "vue-router": "^5.6.1"
   }
 }

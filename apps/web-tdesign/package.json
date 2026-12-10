@@ -45,8 +45,8 @@
     "dayjs": "^1.11.21",
     "es-toolkit": "^1.51.0",
     "pinia": "^4.0.2",
-    "tdesign-vue-next": "^1.20.3",
-    "vue": "3.5.41",
-    "vue-router": "^5.2.0"
+    "tdesign-vue-next": "^1.21.0",
+    "vue": "3.5.47",
+    "vue-router": "^5.6.1"
   }
 }
