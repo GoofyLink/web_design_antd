@@ -28,8 +28,8 @@
     }
   },
   "dependencies": {
-    "@intlify/unplugin-vue-i18n": "^11.2.7",
-    "@jspm/generator": "^2.17.0",
+    "@intlify/unplugin-vue-i18n": "^11.2.9",
+    "@jspm/generator": "^2.19.0",
     "@tailwindcss/vite": "^4.3.5",
     "@vben/node-utils": "5.8.0",
     "archiver": "^8.0.0",
@@ -44,14 +44,14 @@
     "@pnpm/workspace.read-manifest": "^1000.3.1",
     "@types/archiver": "^8.0.0",
     "@types/html-minifier-terser": "^7.0.2",
-    "@vitejs/plugin-vue": "^6.0.10",
-    "@vitejs/plugin-vue-jsx": "^5.1.6",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vitejs/plugin-vue-jsx": "^5.1.7",
     "dotenv": "^17.4.2",
     "rollup-plugin-visualizer": "^7.0.1",
     "sass": "^1.101.6",
     "sass-embedded": "^1.100.0",
     "unplugin-dts": "^1.0.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.2",
     "vite-plugin-compression": "^0.5.1",
     "vite-plugin-lazy-import": "^1.0.7"
   }
