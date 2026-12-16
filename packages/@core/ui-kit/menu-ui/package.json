@@ -48,8 +48,8 @@
     "@vben-core/shared": "5.8.0",
     "@vben-core/typings": "5.8.0",
     "@vueuse/core": "^15.0.0",
-    "qs": "^6.15.3",
-    "vue": "3.5.41"
+    "qs": "^6.17.2",
+    "vue": "3.5.47"
   },
   "devDependencies": {
     "@types/qs": "^6.15.1",

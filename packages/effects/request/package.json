@@ -25,8 +25,8 @@
   "dependencies": {
     "@vben/locales": "5.8.0",
     "@vben/utils": "5.8.0",
-    "axios": "^1.18.1",
-    "qs": "^6.15.3"
+    "axios": "^1.22.0",
+    "qs": "^6.17.2"
   },
   "devDependencies": {
     "@types/qs": "^6.15.1",
