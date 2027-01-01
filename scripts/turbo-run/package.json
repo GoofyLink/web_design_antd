@@ -23,7 +23,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "@clack/prompts": "^1.8.1",
+    "@clack/prompts": "^1.9.1",
     "@vben/node-utils": "5.8.0",
     "cac": "^7.0.0"
   }
